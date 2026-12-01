@@ -2,6 +2,7 @@
 
 const http = require('http');
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const crypto = require('crypto');
 const zlib = require('zlib');
@@ -32,7 +33,9 @@ function loadEnvFile(envPath) {
 
 loadEnvFile(path.join(ROOT_DIR, '.env'));
 
-const DEFAULT_STORE_PATH = path.join(DATA_DIR, 'store.json');
+const DEFAULT_STORE_PATH = process.env.VERCEL
+  ? path.join(os.tmpdir(), '2t-reggae-store.json')
+  : path.join(DATA_DIR, 'store.json');
 const WHATSAPP_NUMBER = '250788519849';
 
 const MIME_TYPES = {
@@ -75,9 +78,14 @@ function createEmptyStore() {
 }
 
 function createStoreManager(storePath) {
-  fs.mkdirSync(path.dirname(storePath), { recursive: true });
-  if (!fs.existsSync(storePath)) {
-    fs.writeFileSync(storePath, JSON.stringify(createEmptyStore(), null, 2), 'utf8');
+  let memoryFallback = createEmptyStore();
+  try {
+    fs.mkdirSync(path.dirname(storePath), { recursive: true });
+    if (!fs.existsSync(storePath)) {
+      fs.writeFileSync(storePath, JSON.stringify(createEmptyStore(), null, 2), 'utf8');
+    }
+  } catch {
+    // Read-only filesystem fallback
   }
 
   function read() {
@@ -85,14 +93,19 @@ function createStoreManager(storePath) {
       const parsed = JSON.parse(fs.readFileSync(storePath, 'utf8'));
       return { ...createEmptyStore(), ...parsed };
     } catch {
-      return createEmptyStore();
+      return memoryFallback;
     }
   }
 
   function write(data) {
-    const tmpPath = `${storePath}.${process.pid}.${Date.now()}.tmp`;
-    fs.writeFileSync(tmpPath, JSON.stringify(data, null, 2), 'utf8');
-    fs.renameSync(tmpPath, storePath);
+    memoryFallback = data;
+    try {
+      const tmpPath = `${storePath}.${process.pid}.${Date.now()}.tmp`;
+      fs.writeFileSync(tmpPath, JSON.stringify(data, null, 2), 'utf8');
+      fs.renameSync(tmpPath, storePath);
+    } catch {
+      // Read-only filesystem fallback (data stays in memoryFallback for warm lambda)
+    }
   }
 
   return { read, write };
@@ -299,9 +312,9 @@ function toCsv(rows) {
 }
 
 // ---------------------------------------------------------------------------
-// 5. SERVER FACTORY
+// 5. SERVER & REQUEST HANDLER FACTORY
 // ---------------------------------------------------------------------------
-function createAppServer(options = {}) {
+function createRequestHandler(options = {}) {
   const storePath = options.storePath || DEFAULT_STORE_PATH;
   const adminPin = options.adminPin || process.env.ADMIN_PIN || '2T2026';
   const sessionSecret = options.sessionSecret || process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex');
@@ -315,11 +328,12 @@ function createAppServer(options = {}) {
     console.warn('[SECURITY WARN] ADMIN_PIN is not set in .env; using default local PIN. Set ADMIN_PIN in .env before public deployment.');
   }
 
-  const server = http.createServer(async (req, res) => {
+  return async (req, res) => {
     const parsedUrl = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
     const pathname = parsedUrl.pathname;
     const method = req.method.toUpperCase();
-    const clientIp = req.socket.remoteAddress || 'unknown';
+    const forwarded = req.headers['x-forwarded-for'];
+    const clientIp = (typeof forwarded === 'string' ? forwarded.split(',')[0].trim() : '') || req.socket?.remoteAddress || 'unknown';
 
     // Handle CORS preflight cleanly if needed
     if (method === 'OPTIONS') {
@@ -745,8 +759,11 @@ function createAppServer(options = {}) {
 
     // SPA fallback for pillar routes like /music, /health, /fashion, etc.
     return serveStaticFile(req, res, path.join(PUBLIC_DIR, 'index.html'));
-  });
+  };
+}
 
+function createAppServer(options = {}) {
+  const server = http.createServer(createRequestHandler(options));
   server.requestTimeout = 15000;
   server.headersTimeout = 10000;
   return server;
@@ -779,4 +796,4 @@ if (require.main === module) {
   process.on('SIGTERM', shutdown);
 }
 
-module.exports = { createAppServer };
+module.exports = { createAppServer, createRequestHandler };
