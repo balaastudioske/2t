@@ -210,7 +210,7 @@ function sendJson(req, res, statusCode, data) {
   setSecurityHeaders(res);
   const body = Buffer.from(JSON.stringify(data), 'utf8');
   const acceptEncoding = req.headers['accept-encoding'] || '';
-  if (acceptEncoding.includes('gzip') && body.length > 512) {
+  if (!process.env.VERCEL && acceptEncoding.includes('gzip') && body.length > 512) {
     res.writeHead(statusCode, {
       'Content-Type': 'application/json; charset=utf-8',
       'Content-Encoding': 'gzip',
