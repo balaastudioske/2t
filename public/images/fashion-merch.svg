@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Peace and Love Official 2T Reggae Man Tour Merch">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3B1A08"/>
+      <stop offset="50%" stop-color="#0D2618"/>
+      <stop offset="100%" stop-color="#09120D"/>
+    </linearGradient>
+    <linearGradient id="rasta" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#C82829"/>
+      <stop offset="33.3%" stop-color="#C82829"/>
+      <stop offset="33.3%" stop-color="#F5B700"/>
+      <stop offset="66.6%" stop-color="#F5B700"/>
+      <stop offset="66.6%" stop-color="#15803D"/>
+      <stop offset="100%" stop-color="#15803D"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <!-- Official Tour Tee -->
+  <g transform="translate(400, 315)">
+    <path d="M-125 -175 L-52 -198 Q0 -168 52 -198 L125 -175 L220 -88 L170 -20 L125 -60 L125 182 L-125 182 L-125 -60 L-170 -20 L-220 -88 Z" fill="#111814" stroke="#F5B700" stroke-opacity="0.4" stroke-width="3"/>
+    <!-- Center Rasta Sun & Guitar Graphic -->
+    <circle cx="0" cy="-22" r="68" fill="none" stroke="url(#rasta)" stroke-width="8"/>
+    <circle cx="0" cy="-22" r="50" fill="#F5B700" opacity="0.92"/>
+    <text x="0" y="-12" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="36" fill="#09120D">2T</text>
+    <rect x="-78" y="68" width="156" height="8" rx="4" fill="url(#rasta)"/>
+    <text x="0" y="104" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="16" letter-spacing="3" fill="#FAF8F5">PEACE &amp; LOVE</text>
+  </g>
+  <rect y="590" width="800" height="10" fill="url(#rasta)"/>
+</svg>

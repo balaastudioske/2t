@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+data/store.json
+*.log
+node_modules/
+.DS_Store
+Thumbs.db
+upscale_to_8k_*.jpg

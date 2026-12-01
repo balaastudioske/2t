@@ -1,0 +1,21 @@
+{
+  "name": "2T Reggae Man — East Africa Official",
+  "short_name": "2T Reggae Man",
+  "description": "Healing Body, Soul, and Journey — Roots Reggae Music, Clinical Home Nursing, Fashion & East Africa Cultural Tourism.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#091811",
+  "theme_color": "#091811",
+  "icons": [
+    {
+      "src": "/images/2t-logo.jpg",
+      "sizes": "1920x1080",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

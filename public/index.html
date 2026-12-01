@@ -1,0 +1,1581 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2T Reggae Man — Healing Body, Soul, and Journey | East Africa</title>
+  <meta name="description" content="Official website of 2T Reggae Man (Felicien Ntakirutimana) — East African roots reggae artist, clinical nurse, cultural tourism host, and fashion entrepreneur across Kenya, Rwanda, Uganda, and Tanzania/Zanzibar." />
+  <meta name="theme-color" content="#091811" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="2T Reggae Man — Healing Body, Soul, and Journey" />
+  <meta property="og:description" content="Roots reggae music, compassionate clinical nursing, East Africa cultural tourism, and curated urban fashion across Kenya, Rwanda, Uganda & Tanzania/Zanzibar." />
+  <meta property="og:image" content="/images/2t-logo.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="/images/2t-logo.jpg" />
+
+  <!-- Favicon & PWA Manifest -->
+  <link rel="icon" type="image/jpeg" href="/images/2t-logo.jpg" />
+  <link rel="apple-touch-icon" href="/images/2t-logo.jpg" />
+  <link rel="manifest" href="/manifest.json" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <!-- Tailwind Custom Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          },
+          colors: {
+            forest: {
+              50: '#F2F7F4',
+              100: '#DFECE4',
+              600: '#24583F',
+              700: '#1B4330',
+              800: '#153425',
+              900: '#0F261B',
+              950: '#091811',
+            },
+            gold: {
+              400: '#E5B94C',
+              500: '#D4A037',
+              600: '#B58425',
+            },
+            terracotta: {
+              500: '#C85A32',
+              600: '#AD4824',
+            },
+            sand: {
+              50: '#FAF8F5',
+              100: '#F3EFE9',
+              200: '#E7E0D6',
+            },
+            medteal: {
+              50: '#F0FDFA',
+              100: '#CCFBF1',
+              600: '#0D9488',
+              700: '#0F766E',
+              800: '#115E59',
+              900: '#134E4A',
+            },
+            rasta: {
+              red: '#C82829',
+              redDark: '#991B1B',
+              gold: '#F5B700',
+              goldDark: '#CA8A04',
+              green: '#15803D',
+              greenDark: '#0B3D24',
+              obsidian: '#09130D',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="antialiased pb-20 md:pb-0">
+
+  <!-- ===================================================================== -->
+  <!-- TOP STICKY NAVIGATION BAR                                             -->
+  <!-- ===================================================================== -->
+  <header id="main-header" class="sticky top-0 z-40 bg-forest-950/95 backdrop-blur-md text-white border-b border-white/10 transition-colors duration-300">
+    <!-- Legendary Rasta Tri-Color Top Ribbon -->
+    <div class="rasta-ribbon"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-18 gap-3">
+
+        <!-- Brand Logo -->
+        <button onclick="navigateTo('home')" class="flex items-center gap-2.5 text-left group focus:outline-none">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-rasta-red via-rasta-gold to-rasta-green p-[2px] shadow-md group-hover:scale-105 transition-transform shrink-0">
+            <img src="/images/2t-logo.jpg" alt="2T Reggae Man Official Logo" class="w-full h-full rounded-[10px] bg-black object-cover object-center" />
+          </div>
+          <div class="leading-tight">
+            <span class="block font-bold tracking-wider text-sm sm:text-base text-white">2T REGGAE MAN</span>
+            <span class="hidden sm:block text-[10px] uppercase tracking-[0.18em] text-gold-400" data-i18n="taglineShort">Healing Body, Soul & Journey</span>
+          </div>
+        </button>
+
+        <!-- Desktop Pillar Links -->
+        <nav class="hidden lg:flex items-center gap-1" aria-label="Primary Navigation">
+          <button onclick="navigateTo('home')" data-nav="home" class="nav-link px-3 py-2 rounded-lg text-sm font-medium transition-colors" data-i18n="navHome">Home</button>
+          <button onclick="navigateTo('bio')" data-nav="bio" class="nav-link px-3 py-2 rounded-lg text-sm font-medium transition-colors" data-i18n="navBio">Bio</button>
+          <button onclick="navigateTo('music')" data-nav="music" class="nav-link px-3 py-2 rounded-lg text-sm font-medium transition-colors" data-i18n="navMusic">Music</button>
+          <button onclick="navigateTo('health')" data-nav="health" class="nav-link px-3 py-2 rounded-lg text-sm font-medium transition-colors" data-i18n="navHealth">Health</button>
+          <button onclick="navigateTo('fashion')" data-nav="fashion" class="nav-link px-3 py-2 rounded-lg text-sm font-medium transition-colors" data-i18n="navFashion">Fashion</button>
+          <button onclick="navigateTo('tourism')" data-nav="tourism" class="nav-link px-3 py-2 rounded-lg text-sm font-medium transition-colors" data-i18n="navTourism">Tourism</button>
+          <button onclick="navigateTo('support')" data-nav="support" class="nav-link px-3 py-2 rounded-lg text-sm font-medium transition-colors" data-i18n="navSupport">Support</button>
+        </nav>
+
+        <!-- Right Utility Controls: Currency, Language, Cart, Mobile Menu -->
+        <div class="flex items-center gap-1.5 sm:gap-2.5">
+          <!-- Multi-Currency Switcher -->
+          <div class="relative">
+            <label for="currency-select" class="sr-only">Currency</label>
+            <select id="currency-select" onchange="setCurrency(this.value)" class="bg-white/10 hover:bg-white/15 text-white text-xs sm:text-sm font-medium rounded-lg px-2 py-1.5 border border-white/15 focus:outline-none focus:ring-2 focus:ring-gold-400 cursor-pointer">
+              <option value="USD" class="text-stone-900">USD ($)</option>
+              <option value="KES" class="text-stone-900">KES (KSh)</option>
+              <option value="RWF" class="text-stone-900">RWF (FRw)</option>
+              <option value="UGX" class="text-stone-900">UGX (USh)</option>
+              <option value="TZS" class="text-stone-900">TZS (TSh)</option>
+            </select>
+          </div>
+
+          <!-- Language Switcher -->
+          <div class="relative">
+            <label for="lang-select" class="sr-only">Language</label>
+            <select id="lang-select" onchange="setLanguage(this.value)" class="bg-white/10 hover:bg-white/15 text-white text-xs sm:text-sm font-medium rounded-lg px-2 py-1.5 border border-white/15 focus:outline-none focus:ring-2 focus:ring-gold-400 cursor-pointer">
+              <option value="EN" class="text-stone-900">EN</option>
+              <option value="SW" class="text-stone-900">SW</option>
+              <option value="RW" class="text-stone-900">RW</option>
+              <option value="FR" class="text-stone-900">FR</option>
+            </select>
+          </div>
+
+          <!-- Shopping Cart Button -->
+          <button onclick="toggleCart(true)" class="relative p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors" aria-label="Open shopping cart">
+            <i class="fa-solid fa-bag-shopping text-sm sm:text-base"></i>
+            <span id="cart-badge" class="hidden absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 rounded-full bg-gold-500 text-forest-950 text-[11px] font-bold flex items-center justify-center shadow">0</span>
+          </button>
+
+          <!-- Mobile Menu Button -->
+          <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white" aria-label="Toggle navigation menu">
+            <i id="mobile-menu-icon" class="fa-solid fa-bars text-base"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-forest-900 border-t border-white/10 px-4 py-3">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <button onclick="navigateTo('home'); toggleMobileMenu(false)" data-nav-mobile="home" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-left bg-white/5 hover:bg-white/15" data-i18n="navHome">Home</button>
+        <button onclick="navigateTo('bio'); toggleMobileMenu(false)" data-nav-mobile="bio" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-left bg-white/5 hover:bg-white/15" data-i18n="navBio">Bio</button>
+        <button onclick="navigateTo('music'); toggleMobileMenu(false)" data-nav-mobile="music" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-left bg-white/5 hover:bg-white/15" data-i18n="navMusic">Music</button>
+        <button onclick="navigateTo('health'); toggleMobileMenu(false)" data-nav-mobile="health" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-left bg-white/5 hover:bg-white/15" data-i18n="navHealth">Health</button>
+        <button onclick="navigateTo('fashion'); toggleMobileMenu(false)" data-nav-mobile="fashion" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-left bg-white/5 hover:bg-white/15" data-i18n="navFashion">Fashion</button>
+        <button onclick="navigateTo('tourism'); toggleMobileMenu(false)" data-nav-mobile="tourism" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-left bg-white/5 hover:bg-white/15" data-i18n="navTourism">Tourism</button>
+        <button onclick="navigateTo('support'); toggleMobileMenu(false)" data-nav-mobile="support" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-left bg-white/5 hover:bg-white/15 col-span-2 sm:col-span-2" data-i18n="navSupport">Support</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT AREA (HUB-AND-SPOKE PILLAR VIEWS)                        -->
+  <!-- ===================================================================== -->
+  <main class="min-h-screen">
+
+    <!-- =================================================================== -->
+    <!-- 1. HOME (HUB)                                                       -->
+    <!-- =================================================================== -->
+    <section id="view-home" class="pillar-view active">
+      <!-- Editorial Hero -->
+      <div class="relative bg-rasta-obsidian text-white overflow-hidden">
+        <div class="absolute inset-0 pointer-events-none">
+          <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-rasta-red/20 blur-3xl"></div>
+          <div class="absolute top-1/3 left-1/3 w-80 h-80 rounded-full bg-rasta-gold/15 blur-3xl"></div>
+          <div class="absolute bottom-0 right-0 w-[28rem] h-[28rem] rounded-full bg-rasta-green/25 blur-3xl"></div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+          <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <!-- Hero Copy -->
+            <div class="lg:col-span-7 space-y-6">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-gold-400/30 text-gold-400 text-xs font-semibold uppercase tracking-widest">
+                <i class="fa-solid fa-earth-africa"></i>
+                <span data-i18n="heroBadge">East Africa — Kenya • Rwanda • Uganda • Tanzania/Zanzibar</span>
+              </div>
+
+              <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight">
+                <span class="block text-white">Felicien Ntakirutimana</span>
+                <span class="block text-gold-400 mt-1" data-i18n="heroHeadline">Healing Body, Soul, and Journey.</span>
+              </h1>
+
+              <p class="text-base sm:text-lg text-stone-300 max-w-2xl leading-relaxed" data-i18n="heroSub">
+                Artist. Nurse. Host. Entrepreneur. Bridging roots reggae music, compassionate clinical nursing, authentic East African cultural tourism, and curated urban fashion across Kenya, Rwanda, Uganda, and Tanzania/Zanzibar.
+              </p>
+
+              <!-- Iconic New Times Quote -->
+              <blockquote class="relative pl-5 border-l-4 border-gold-500 bg-white/5 rounded-r-2xl py-4 pr-5">
+                <p class="font-serif italic text-base sm:text-lg text-stone-100 leading-relaxed">
+                  “Nursing treats the physical aspects of an individual, but music heals the soul where medication can’t reach.”
+                </p>
+                <footer class="mt-2 text-xs uppercase tracking-wider text-gold-400 font-semibold">
+                  — 2T Reggae Man, interviewed in The New Times
+                </footer>
+              </blockquote>
+
+              <!-- Primary CTAs -->
+              <div class="flex flex-wrap items-center gap-3.5 pt-2">
+                <button onclick="navigateTo('music')" class="px-6 py-3.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-forest-950 font-semibold text-sm sm:text-base shadow-lg shadow-gold-500/20 transition-all flex items-center gap-2">
+                  <i class="fa-solid fa-music"></i>
+                  <span data-i18n="ctaMusic">Explore Music</span>
+                </button>
+                <button onclick="navigateTo('tourism')" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold text-sm sm:text-base transition-all flex items-center gap-2">
+                  <i class="fa-solid fa-calendar-check"></i>
+                  <span data-i18n="ctaBook">Book Services</span>
+                </button>
+                <button onclick="openEpkModal()" class="px-4 py-3.5 rounded-xl text-stone-300 hover:text-gold-400 text-sm font-medium transition-colors flex items-center gap-1.5">
+                  <i class="fa-solid fa-file-lines"></i>
+                  <span>Press & EPK</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Hero Visual Portrait Card -->
+            <div class="lg:col-span-5">
+              <div class="relative rounded-3xl overflow-hidden border border-rasta-gold/30 bg-black shadow-2xl">
+                <div class="aspect-[4/5] relative overflow-hidden bg-black flex flex-col justify-between">
+                  <img src="/images/2t-logo.jpg" alt="2T Reggae Man — Official Portrait Logo" class="w-full h-[64%] object-contain object-center pt-12 px-4" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-rasta-obsidian via-rasta-obsidian/35 to-transparent pointer-events-none"></div>
+
+                  <!-- Top Floating Pills -->
+                  <div class="absolute top-5 left-5 right-5 flex items-center justify-between">
+                    <span class="px-3 py-1 rounded-full bg-rasta-red text-white text-xs font-bold shadow">Est. 2005 • Amahoro</span>
+                    <span class="px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-sm text-[11px] text-rasta-gold uppercase tracking-wider font-semibold">Kigali • Nairobi • Zanzibar</span>
+                  </div>
+
+                  <!-- Bottom Artist Overlay & Quick Play Trigger -->
+                  <div class="absolute bottom-5 left-5 right-5 space-y-3.5">
+                    <div>
+                      <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white drop-shadow">2T Reggae Man</h2>
+                      <p class="text-xs sm:text-sm text-stone-200 mt-0.5">Roots Reggae • Clinical Care • Cultural Hosting</p>
+                      <div class="mt-2.5 flex items-center gap-1.5 flex-wrap">
+                        <span class="px-2.5 py-0.5 rounded-md bg-rasta-green/80 text-white text-[11px] font-semibold">Acoustic EP (2026)</span>
+                        <span class="px-2.5 py-0.5 rounded-md bg-rasta-gold/90 text-rasta-obsidian text-[11px] font-bold">King Faisal Alum</span>
+                        <span class="px-2.5 py-0.5 rounded-md bg-rasta-red/85 text-white text-[11px] font-semibold">Zanzibar Reggae Fest</span>
+                      </div>
+                    </div>
+
+                    <button onclick="navigateTo('music'); playTrack(0)" class="w-full py-3 px-4 rounded-xl bg-black/75 hover:bg-black/90 backdrop-blur-md border border-rasta-gold/40 flex items-center justify-between text-left transition-colors">
+                      <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-full bg-rasta-gold text-rasta-obsidian flex items-center justify-center shadow">
+                          <i class="fa-solid fa-play text-xs ml-0.5"></i>
+                        </span>
+                        <div>
+                          <span class="block text-xs text-rasta-gold font-bold">Play Now • 8 Verified Releases</span>
+                          <span class="block text-sm font-medium text-white">2T Reggae Man — Acoustic EP</span>
+                        </div>
+                      </div>
+                      <i class="fa-solid fa-chevron-right text-rasta-gold text-xs"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="rasta-ribbon"></div>
+      </div>
+
+      <!-- 6-Card "What Brings You Here Today?" Hub Navigator -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-terracotta-600">Six Pillars, One Mission</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest-950 mt-2" data-i18n="hubTitle">What Brings You Here Today?</h2>
+          <p class="text-stone-600 mt-3 text-sm sm:text-base" data-i18n="hubSub">Choose your pathway below to explore 2T Reggae Man’s music, clinical nursing care, curated fashion, East African tours, or community outreach.</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <button onclick="navigateTo('bio')" class="group text-left bg-white rounded-2xl p-6 border border-stone-200/80 shadow-sm hover:shadow-xl hover:border-gold-500/60 transition-all flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-forest-50 text-forest-700 flex items-center justify-center text-xl mb-5 group-hover:bg-forest-900 group-hover:text-gold-400 transition-colors">
+                <i class="fa-solid fa-feather-pointed"></i>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-forest-950">Bio & Story</h3>
+              <p class="text-sm text-stone-600 mt-2 leading-relaxed">From Kabuga church choirs and surviving 1994 to nursing at King Faisal Hospital and East African festival stages.</p>
+            </div>
+            <span class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-forest-700 group-hover:text-terracotta-600">
+              Read Biography & Timeline <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+            </span>
+          </button>
+
+          <button onclick="navigateTo('music')" class="group text-left bg-white rounded-2xl p-6 border border-stone-200/80 shadow-sm hover:shadow-xl hover:border-gold-500/60 transition-all flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center text-xl mb-5 group-hover:bg-gold-500 group-hover:text-forest-950 transition-colors">
+                <i class="fa-solid fa-compact-disc"></i>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-forest-950">Music & Live Bookings</h3>
+              <p class="text-sm text-stone-600 mt-2 leading-relaxed">Stream the 2026 Acoustic Guitar EP, “Champion Woman” ft. Nazizi, “Salamu”, and book solo or full-band shows across EA.</p>
+            </div>
+            <span class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-forest-700 group-hover:text-terracotta-600">
+              Listen & Book Live <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+            </span>
+          </button>
+
+          <button onclick="navigateTo('health')" class="group text-left bg-white rounded-2xl p-6 border border-stone-200/80 shadow-sm hover:shadow-xl hover:border-medteal-600/60 transition-all flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-medteal-50 text-medteal-700 flex items-center justify-center text-xl mb-5 group-hover:bg-medteal-700 group-hover:text-white transition-colors">
+                <i class="fa-solid fa-heart-pulse"></i>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-medteal-900">Home & Freelance Nursing</h3>
+              <p class="text-sm text-stone-600 mt-2 leading-relaxed">Compassionate wound care, vitals monitoring, injections, and companion nursing in licensed East African jurisdictions.</p>
+            </div>
+            <span class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-medteal-700 group-hover:text-medteal-900">
+              Request Clinical Callback <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+            </span>
+          </button>
+
+          <button onclick="navigateTo('fashion')" class="group text-left bg-white rounded-2xl p-6 border border-stone-200/80 shadow-sm hover:shadow-xl hover:border-stone-900/50 transition-all flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-stone-100 text-stone-900 flex items-center justify-center text-xl mb-5 group-hover:bg-stone-900 group-hover:text-white transition-colors">
+                <i class="fa-solid fa-shoe-prints"></i>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-stone-900">2T Style & Footwear</h3>
+              <p class="text-sm text-stone-600 mt-2 leading-relaxed">Curated sneakers, loafers, streetwear, and Peace & Love official merch with regional delivery & WhatsApp size support.</p>
+            </div>
+            <span class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-stone-800 group-hover:text-stone-950">
+              Shop the Collection <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+            </span>
+          </button>
+
+          <button onclick="navigateTo('tourism')" class="group text-left bg-white rounded-2xl p-6 border border-stone-200/80 shadow-sm hover:shadow-xl hover:border-terracotta-500/60 transition-all flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-orange-50 text-terracotta-600 flex items-center justify-center text-xl mb-5 group-hover:bg-terracotta-600 group-hover:text-white transition-colors">
+                <i class="fa-solid fa-compass"></i>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-forest-950">East Africa Tourism</h3>
+              <p class="text-sm text-stone-600 mt-2 leading-relaxed">Travel with your Musician-Nurse Host across Kigali, Bugesera, Nairobi, Mombasa, and Zanzibar cultural circuits.</p>
+            </div>
+            <span class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-terracotta-600 group-hover:text-terracotta-500">
+              Explore Experiences <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+            </span>
+          </button>
+
+          <button onclick="navigateTo('support')" class="group text-left bg-white rounded-2xl p-6 border border-stone-200/80 shadow-sm hover:shadow-xl hover:border-amber-500/60 transition-all flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center text-xl mb-5 group-hover:bg-amber-600 group-hover:text-white transition-colors">
+                <i class="fa-solid fa-hands-holding-heart"></i>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-forest-950">Support & Outreach</h3>
+              <p class="text-sm text-stone-600 mt-2 leading-relaxed">Fuel Peace & Love youth workshops, orphanage visits, and independent roots music via M-Pesa, MoMo, or global cards.</p>
+            </div>
+            <span class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-amber-700 group-hover:text-amber-800">
+              Fuel the Mission <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 2. BIO                                                              -->
+    <!-- =================================================================== -->
+    <section id="view-bio" class="pillar-view bg-sand-50">
+      <div class="bg-forest-950 text-white py-14 sm:py-18">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold-400">Biography & Legacy</span>
+            <h1 class="font-serif text-3xl sm:text-5xl font-bold mt-2">The Story Behind 2T Reggae Man</h1>
+            <p class="text-stone-300 mt-3 max-w-2xl text-sm sm:text-base">Felicien Ntakirutimana — born August 1, 1984 in Rwanda. A life shaped by resilience, healing hands, and conscious East African roots reggae.</p>
+          </div>
+          <button onclick="openEpkModal()" class="self-start md:self-auto px-5 py-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-forest-950 font-semibold text-sm shadow-lg transition-all flex items-center gap-2">
+            <i class="fa-solid fa-file-export"></i>
+            <span>View Electronic Press Kit (EPK)</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-16">
+        <div class="grid lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-7 space-y-5 text-stone-700 leading-relaxed text-base">
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest-950">Name, Roots & Resilience</h2>
+            <p>
+              Born <strong>Felicien Ntakirutimana</strong> on <strong>August 1, 1984</strong> in Rwanda, his very name carries his life’s ethos: <em>Felicien</em> meaning <strong>“happy”</strong> and <em>Ntakirutimana</em> meaning <strong>“nothing is above God.”</strong> Raised singing in church choirs in <strong>Kabuga</strong>, music became his earliest language of hope and community.
+            </p>
+            <p>
+              At just <strong>ten years old</strong>, Felicien survived the 1994 genocide against the Tutsi, losing both of his parents. In the years that followed, he stepped into a protective, encouraging role for his nephews and younger orphaned children in his community. They affectionately called him <strong>“Tonto / Tonton”</strong> (French and Kinyarwanda for <em>uncle</em>). Honoring that bond, he took the two “T”s from <em>Tonton</em> to create his stage name: <strong>2T Reggae Man</strong>.
+            </p>
+            <p>
+              Continuing his musical development in school choirs at <strong>Gitwe College</strong> and <strong>Bethel College</strong>, Felicien launched his solo career in <strong>2005</strong> with his debut single, <em>“Shoot the Aids”</em>—immediately establishing his commitment to public health awareness through music. Deeply inspired by roots icons <strong>Bob Marley, Lucky Dube, Peter Tosh, and Gregory Isaacs</strong>, he blends warm acoustic guitar storytelling with pan-African reggae rhythms.
+            </p>
+            <p>
+              Alongside his artistry, Felicien pursued clinical nursing, serving patients at Kigali’s renowned <strong>King Faisal Hospital</strong>—where institutional scholarship support helped shape both his clinical career and musical mission—while founding the <strong>Music for Peace and Development (MPD)</strong> band. Embracing the Kinyarwanda ethos of <em><strong>“Amahoro n’Urukundo”</strong></em> (Peace and Love), he has toured regional stages from Uganda’s <strong>River Nile Festival in Jinja</strong> and shows in <strong>Burundi</strong> to annual <strong>Bob Marley Day</strong> celebrations, <strong>Vybez Radio Kenya</strong> live acoustic sessions alongside Nazizi and Muzikal Sheriff, and Stone Town’s <strong>Zanzibar Reggae Festival</strong>. Today, his work unites live reggae, clinical care, cultural hosting, and urban fashion across <strong>Kenya, Rwanda, Uganda, and Tanzania/Zanzibar</strong>.
+            </p>
+          </div>
+
+          <div class="lg:col-span-5 space-y-6">
+            <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-sm">
+              <h3 class="font-serif text-xl font-bold text-forest-950 mb-4">Artist Profile</h3>
+              <dl class="space-y-3 text-sm">
+                <div class="flex justify-between py-2 border-b border-stone-100">
+                  <dt class="text-stone-500">Full Name</dt>
+                  <dd class="font-semibold text-forest-950 text-right">Felicien Ntakirutimana</dd>
+                </div>
+                <div class="flex justify-between py-2 border-b border-stone-100">
+                  <dt class="text-stone-500">Born</dt>
+                  <dd class="font-semibold text-forest-950 text-right">August 1, 1984 (Rwanda)</dd>
+                </div>
+                <div class="flex justify-between py-2 border-b border-stone-100">
+                  <dt class="text-stone-500">Stage Name Origin</dt>
+                  <dd class="font-semibold text-forest-950 text-right">Two “T”s from “Tonton” (Uncle)</dd>
+                </div>
+                <div class="flex justify-between py-2 border-b border-stone-100">
+                  <dt class="text-stone-500">Regional Footprint</dt>
+                  <dd class="font-semibold text-forest-950 text-right">KE • RW • UG • TZ/Zanzibar</dd>
+                </div>
+                <div class="flex justify-between py-2 border-b border-stone-100">
+                  <dt class="text-stone-500">Clinical Background</dt>
+                  <dd class="font-semibold text-forest-950 text-right">Nurse (King Faisal Hospital Alum)</dd>
+                </div>
+                <div class="flex justify-between py-2">
+                  <dt class="text-stone-500">Musical Influences</dt>
+                  <dd class="font-semibold text-forest-950 text-right">Bob Marley, Lucky Dube, Peter Tosh, Gregory Isaacs</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="bg-forest-900 text-white rounded-2xl p-6 border border-gold-500/30">
+              <i class="fa-solid fa-quote-left text-gold-400 text-2xl mb-3"></i>
+              <p class="font-serif italic text-lg leading-relaxed">
+                “Whether I am holding a stethoscope or an acoustic guitar, the calling is the same: restore dignity, ease pain, and bring people together.”
+              </p>
+              <p class="text-xs uppercase tracking-widest text-gold-400 mt-3 font-semibold">— Felicien “2T” Ntakirutimana</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2T In Action: On Stage & In the Office / Training -->
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="bg-white rounded-2xl overflow-hidden border border-stone-200 shadow-sm group">
+            <div class="aspect-[16/10] relative overflow-hidden bg-rasta-obsidian">
+              <img src="/images/2t-stage-peace-love.jpg" alt="2T Reggae Man performing live on stage — Peace and Love Album" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-5">
+                <div>
+                  <span class="px-2.5 py-0.5 rounded-full bg-rasta-red text-white text-[10px] font-bold uppercase tracking-wider">Live On Stage</span>
+                  <h3 class="font-serif text-xl font-bold text-white mt-1.5">Peace & Love Live Reggae</h3>
+                </div>
+              </div>
+            </div>
+            <div class="p-5">
+              <p class="text-sm text-stone-600 leading-relaxed">Commanding festival and concert stages across East Africa with the <em>Music for Peace and Development</em> band and acoustic roots sessions.</p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl overflow-hidden border border-stone-200 shadow-sm group">
+            <div class="aspect-[16/10] relative overflow-hidden bg-medteal-900">
+              <img src="/images/2t-office-first-aid.jpg" alt="2T Reggae Man leading First Aid training in classroom/office" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-5">
+                <div>
+                  <span class="px-2.5 py-0.5 rounded-full bg-medteal-600 text-white text-[10px] font-bold uppercase tracking-wider">In Office & Training</span>
+                  <h3 class="font-serif text-xl font-bold text-white mt-1.5">Clinical Nursing & First Aid Education</h3>
+                </div>
+              </div>
+            </div>
+            <div class="p-5">
+              <p class="text-sm text-stone-600 leading-relaxed">Delivering practical First Aid training for motorcyclists and community responders alongside dedicated clinical & home nursing care.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Career Milestone Timeline (2005–2026) -->
+        <div>
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-[0.2em] text-terracotta-600">2005 – 2026</span>
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest-950 mt-1">Career Milestone Timeline</h2>
+            </div>
+            <div class="flex flex-wrap gap-2" id="timeline-filters">
+              <button onclick="filterTimeline('all')" data-filter="all" class="tl-filter active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-forest-900 text-white">All Milestones</button>
+              <button onclick="filterTimeline('music')" data-filter="music" class="tl-filter px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-stone-300 text-stone-700 hover:bg-stone-100">Music & Tours</button>
+              <button onclick="filterTimeline('health')" data-filter="health" class="tl-filter px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-stone-300 text-stone-700 hover:bg-stone-100">Health & Impact</button>
+            </div>
+          </div>
+
+          <div id="timeline-container" class="relative border-l-2 border-gold-500/50 pl-6 sm:pl-8 space-y-6"></div>
+        </div>
+
+        <!-- Press & Media Credibility Strip -->
+        <div class="bg-white rounded-2xl p-6 sm:p-8 border border-stone-200 shadow-sm">
+          <p class="text-center text-xs font-bold uppercase tracking-[0.2em] text-stone-500 mb-6">Featured & Documented Across Regional & International Media</p>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 text-center">
+            <div class="p-3.5 rounded-xl bg-sand-50 border border-stone-200/70 font-serif font-bold text-forest-950 text-sm">The New Times</div>
+            <div class="p-3.5 rounded-xl bg-sand-50 border border-stone-200/70 font-serif font-bold text-forest-950 text-sm">InyaRwanda</div>
+            <div class="p-3.5 rounded-xl bg-sand-50 border border-stone-200/70 font-serif font-bold text-forest-950 text-sm">Rwanda Today</div>
+            <div class="p-3.5 rounded-xl bg-sand-50 border border-stone-200/70 font-serif font-bold text-forest-950 text-sm">Music In Africa</div>
+            <div class="p-3.5 rounded-xl bg-sand-50 border border-stone-200/70 font-serif font-bold text-forest-950 text-sm">Reggae.be</div>
+            <div class="p-3.5 rounded-xl bg-sand-50 border border-stone-200/70 font-serif font-bold text-forest-950 text-sm">Vybez Radio KE</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 3. MUSIC                                                            -->
+    <!-- =================================================================== -->
+    <section id="view-music" class="pillar-view bg-sand-50">
+      <div class="bg-forest-950 text-white py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold-400">Roots Reggae & Acoustic Sessions</span>
+          <h1 class="font-serif text-3xl sm:text-5xl font-bold mt-2">Discography & Live Bookings</h1>
+          <p class="text-stone-300 mt-3 max-w-2xl text-sm sm:text-base">Stream 2T Reggae Man’s verified catalog across East Africa and worldwide, preview acoustic roots grooves directly below, or book a solo acoustic or full live reggae band set.</p>
+
+          <div class="mt-8 flex flex-wrap gap-2.5">
+            <a href="https://youtube.com/@2t_reggae_man" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-red-600 text-white text-xs sm:text-sm font-medium border border-white/15 transition-colors flex items-center gap-2">
+              <i class="fa-brands fa-youtube"></i> YouTube (@2t_reggae_man)
+            </a>
+            <a href="https://audiomack.com" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-amber-600 text-white text-xs sm:text-sm font-medium border border-white/15 transition-colors flex items-center gap-2">
+              <i class="fa-solid fa-headphones"></i> Audiomack
+            </a>
+            <a href="https://music.apple.com" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-pink-600 text-white text-xs sm:text-sm font-medium border border-white/15 transition-colors flex items-center gap-2">
+              <i class="fa-brands fa-apple"></i> Apple Music
+            </a>
+            <a href="https://mdundo.com" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-emerald-600 text-white text-xs sm:text-sm font-medium border border-white/15 transition-colors flex items-center gap-2">
+              <i class="fa-solid fa-music"></i> Mdundo
+            </a>
+            <a href="https://anghami.com" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-purple-600 text-white text-xs sm:text-sm font-medium border border-white/15 transition-colors flex items-center gap-2">
+              <i class="fa-solid fa-wave-square"></i> Anghami
+            </a>
+            <a href="https://boomplay.com" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-blue-600 text-white text-xs sm:text-sm font-medium border border-white/15 transition-colors flex items-center gap-2">
+              <i class="fa-solid fa-circle-play"></i> Boomplay
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
+        <!-- Built-in Interactive Web Audio Reggae Preview Player -->
+        <div class="bg-rasta-obsidian text-white rounded-2xl overflow-hidden shadow-xl border border-rasta-gold/35">
+          <div class="rasta-ribbon"></div>
+          <div class="p-5 sm:p-6">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
+            <div class="flex items-center gap-4">
+              <div class="w-16 h-16 rounded-xl overflow-hidden border-2 border-rasta-gold/50 shrink-0 shadow">
+                <img id="player-cover-img" src="/images/ep-acoustic-cover.svg" alt="Now Playing Cover" class="w-full h-full object-cover" />
+              </div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-[11px] uppercase tracking-wider font-bold text-rasta-gold">Live Rasta Audio Preview</span>
+                  <div id="player-eq" class="hidden items-end gap-0.5 h-3">
+                    <span class="eq-bar w-0.5 bg-rasta-red rounded-full"></span>
+                    <span class="eq-bar w-0.5 bg-rasta-gold rounded-full"></span>
+                    <span class="eq-bar w-0.5 bg-rasta-green rounded-full"></span>
+                    <span class="eq-bar w-0.5 bg-rasta-gold rounded-full"></span>
+                  </div>
+                </div>
+                <h3 id="player-title" class="font-serif text-lg sm:text-xl font-bold text-white">2T Reggae Man — Acoustic Guitar EP (Baby Leaf)</h3>
+                <p id="player-meta" class="text-xs text-stone-300">Sept 2026 • Roots Acoustic Preview</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <a id="player-yt-link" href="https://www.youtube.com/@2t_reggae_man" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-full bg-rasta-red hover:bg-rasta-redDark text-white text-xs font-bold flex items-center gap-1.5 transition-colors">
+                <i class="fa-brands fa-youtube"></i> Full Song
+              </a>
+              <button onclick="toggleMute()" id="player-mute-btn" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors" aria-label="Mute audio">
+                <i class="fa-solid fa-volume-high text-sm"></i>
+              </button>
+              <button onclick="prevTrack()" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors" aria-label="Previous track">
+                <i class="fa-solid fa-backward-step text-sm"></i>
+              </button>
+              <button onclick="togglePlay()" id="player-play-btn" class="w-12 h-12 rounded-full bg-rasta-gold hover:bg-amber-300 text-rasta-obsidian flex items-center justify-center shadow-lg transition-transform active:scale-95" aria-label="Play or pause">
+                <i class="fa-solid fa-play text-base ml-0.5"></i>
+              </button>
+              <button onclick="nextTrack()" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors" aria-label="Next track">
+                <i class="fa-solid fa-forward-step text-sm"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-5 flex items-center gap-3 text-xs text-stone-300">
+            <span id="player-current-time" class="w-10 text-right tabular-nums">0:00</span>
+            <div class="flex-1 h-2 bg-white/15 rounded-full overflow-hidden cursor-pointer" onclick="seekTrack(event)">
+              <div id="player-progress" class="h-full bg-gradient-to-r from-rasta-red via-rasta-gold to-rasta-green rounded-full transition-all duration-150" style="width: 0%;"></div>
+            </div>
+            <span id="player-duration" class="w-10 tabular-nums">0:30</span>
+          </div>
+          </div>
+        </div>
+
+        <!-- Real Playable YouTube Music Video Theater -->
+        <div id="youtube-theater" class="bg-rasta-obsidian text-white rounded-3xl overflow-hidden shadow-xl border border-rasta-gold/30">
+          <div class="p-5 sm:p-6 border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-rasta-gold flex items-center gap-2">
+                <i class="fa-brands fa-youtube text-rasta-red text-sm"></i> Official Music Videos & Live Sessions
+              </span>
+              <h2 id="yt-theater-title" class="font-serif text-xl sm:text-2xl font-bold text-white mt-1">Champion Woman — Nazizi & 2T Reggae Man (4K Official Video)</h2>
+            </div>
+            <a id="yt-theater-external" href="https://www.youtube.com/watch?v=K1Ps356N1mE" target="_blank" rel="noopener" class="self-start sm:self-auto px-4 py-2 rounded-xl bg-white/10 hover:bg-rasta-red text-white text-xs font-semibold transition-colors flex items-center gap-1.5">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> Open on YouTube
+            </a>
+          </div>
+          <div class="aspect-video w-full bg-black">
+            <iframe
+              id="yt-theater-iframe"
+              class="w-full h-full"
+              src="https://www.youtube-nocookie.com/embed/K1Ps356N1mE?rel=0"
+              title="2T Reggae Man Official Music Video"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+              loading="lazy">
+            </iframe>
+          </div>
+          <div id="yt-theater-tabs" class="p-4 bg-black/50 flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Verified Discography Grid -->
+        <div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest-950 mb-6">Verified Discography</h2>
+          <div id="discography-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+
+        <!-- Interactive Live Booking Section -->
+        <div id="live-booking-section" class="bg-white rounded-3xl p-6 sm:p-10 border border-stone-200 shadow-sm">
+          <div class="max-w-3xl mb-8">
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-terracotta-600">East Africa & International</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest-950 mt-1">Book 2T Reggae Man Live</h2>
+            <p class="text-stone-600 text-sm sm:text-base mt-2">Select your performance tier below and submit your event details. Cross-border travel riders and performance logistics are coordinated for Kenya, Rwanda, Uganda, Tanzania/Zanzibar, and international festivals.</p>
+          </div>
+
+          <div class="grid sm:grid-cols-3 gap-4 mb-8" id="booking-tiers">
+            <button type="button" onclick="selectBookingTier('Solo Acoustic Guitar Set')" data-tier="Solo Acoustic Guitar Set" class="booking-tier-card active text-left p-5 rounded-2xl border-2 border-forest-900 bg-forest-50/70 transition-all">
+              <div class="flex items-center justify-between mb-2">
+                <i class="fa-solid fa-guitar text-xl text-forest-800"></i>
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-forest-900 text-gold-400">Popular</span>
+              </div>
+              <h3 class="font-bold text-forest-950">Solo Acoustic Guitar Set</h3>
+              <p class="text-xs text-stone-600 mt-1">Intimate lounges, cultural nights, radio sessions, private dinners & hotels.</p>
+            </button>
+
+            <button type="button" onclick="selectBookingTier('Full Live Reggae Band')" data-tier="Full Live Reggae Band" class="booking-tier-card text-left p-5 rounded-2xl border-2 border-stone-200 hover:border-forest-700 bg-white transition-all">
+              <div class="flex items-center justify-between mb-2">
+                <i class="fa-solid fa-drum text-xl text-terracotta-600"></i>
+                <span class="text-xs font-semibold text-stone-500">Festivals</span>
+              </div>
+              <h3 class="font-bold text-forest-950">Full Live Reggae Band</h3>
+              <p class="text-xs text-stone-600 mt-1">High-energy roots reggae headline set for festivals, concerts & corporate galas.</p>
+            </button>
+
+            <button type="button" onclick="selectBookingTier('Studio Feature / Songwriting')" data-tier="Studio Feature / Songwriting" class="booking-tier-card text-left p-5 rounded-2xl border-2 border-stone-200 hover:border-forest-700 bg-white transition-all">
+              <div class="flex items-center justify-between mb-2">
+                <i class="fa-solid fa-microphone-lines text-xl text-gold-600"></i>
+                <span class="text-xs font-semibold text-stone-500">Collab</span>
+              </div>
+              <h3 class="font-bold text-forest-950">Studio Feature / Songwriting</h3>
+              <p class="text-xs text-stone-600 mt-1">Vocal hooks, acoustic guitar tracking, conscious songwriting & jingles.</p>
+            </button>
+          </div>
+
+          <form id="music-booking-form" onsubmit="handleMusicBooking(event)" class="grid sm:grid-cols-2 gap-5">
+            <input type="hidden" id="booking-tier-input" value="Solo Acoustic Guitar Set" />
+
+            <div>
+              <label for="booking-name" class="block text-xs font-semibold uppercase tracking-wider text-stone-600 mb-1.5">Your Name / Organization *</label>
+              <input id="booking-name" type="text" required placeholder="e.g., Zanzibar Reggae Festival / Jane Wanjiku" class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:ring-2 focus:ring-forest-700 focus:border-forest-700 text-sm" />
+            </div>
+
+            <div>
+              <label for="booking-contact" class="block text-xs font-semibold uppercase tracking-wider text-stone-600 mb-1.5">Email or WhatsApp Number *</label>
+              <input id="booking-contact" type="text" required placeholder="e.g., +254 7XX XXX XXX or email@domain.com" class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:ring-2 focus:ring-forest-700 focus:border-forest-700 text-sm" />
+            </div>
+
+            <div>
+              <label for="booking-location" class="block text-xs font-semibold uppercase tracking-wider text-stone-600 mb-1.5">Country / City *</label>
+              <select id="booking-location" required class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:ring-2 focus:ring-forest-700 text-sm bg-white">
+                <option value="Kenya — Nairobi / Mombasa">Kenya (Nairobi / Mombasa / Coast)</option>
+                <option value="Rwanda — Kigali / Bugesera / Lake Kivu">Rwanda (Kigali / Bugesera / Lake Kivu)</option>
+                <option value="Uganda — Kampala / Entebbe">Uganda (Kampala / Entebbe / Jinja)</option>
+                <option value="Tanzania — Dar es Salaam / Zanzibar">Tanzania (Dar es Salaam / Zanzibar / Arusha)</option>
+                <option value="International">International / Diaspora</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="booking-date" class="block text-xs font-semibold uppercase tracking-wider text-stone-600 mb-1.5">Event Date *</label>
+              <input id="booking-date" type="date" required class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:ring-2 focus:ring-forest-700 text-sm" />
+            </div>
+
+            <div>
+              <label for="booking-audience" class="block text-xs font-semibold uppercase tracking-wider text-stone-600 mb-1.5">Expected Audience Size</label>
+              <select id="booking-audience" class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:ring-2 focus:ring-forest-700 text-sm bg-white">
+                <option>Intimate (Under 100 guests)</option>
+                <option>Mid-Size (100 – 500 guests)</option>
+                <option>Large Concert / Festival (500+)</option>
+                <option>Studio / Broadcast Session</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="booking-sound" class="block text-xs font-semibold uppercase tracking-wider text-stone-600 mb-1.5">Sound System & Backline</label>
+              <select id="booking-sound" class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:ring-2 focus:ring-forest-700 text-sm bg-white">
+                <option>Venue provides PA & backline</option>
+                <option>Acoustic amp needed</option>
+                <option>Full sound production quote needed</option>
+              </select>
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="booking-budget" class="block text-xs font-semibold uppercase tracking-wider text-stone-600 mb-1.5">Estimated Budget Range (USD Equivalent)</label>
+              <select id="booking-budget" class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:ring-2 focus:ring-forest-700 text-sm bg-white">
+                <option>$300 – $750 (Local Acoustic / Studio)</option>
+                <option>$750 – $2,000 (Regional Solo / Small Band)</option>
+                <option>$2,000 – $5,000+ (Full Live Band / Cross-Border Festival)</option>
+                <option>Community / Charity Collaboration (Discuss)</option>
+              </select>
+            </div>
+
+            <div class="sm:col-span-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+              <p class="text-xs text-stone-500">Direct management inbox: <strong>booking@2treggaeman.com</strong></p>
+              <button type="submit" class="px-7 py-3.5 rounded-xl bg-forest-900 hover:bg-forest-800 text-gold-400 font-semibold text-sm shadow-md transition-all flex items-center justify-center gap-2">
+                <i class="fa-solid fa-paper-plane"></i> Submit Booking Request
+              </button>
+            </div>
+          </form>
+
+          <div id="music-booking-success" class="hidden mt-6 p-5 rounded-2xl bg-forest-50 border border-forest-600/30 text-forest-900">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex items-start gap-3">
+                <i class="fa-solid fa-circle-check text-forest-700 text-xl mt-0.5"></i>
+                <div>
+                  <h4 class="font-bold">Booking Inquiry Received!</h4>
+                  <p class="text-sm text-forest-800 mt-1" id="music-booking-summary"></p>
+                </div>
+              </div>
+              <a id="music-booking-wa" href="#" target="_blank" rel="noopener" class="hidden shrink-0 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5">
+                <i class="fa-brands fa-whatsapp"></i> Fast-Track on WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 4. HEALTH (CALM MEDICAL TEAL VISUAL ZONE)                           -->
+    <!-- =================================================================== -->
+    <section id="view-health" class="pillar-view bg-medteal-50/60">
+      <div class="bg-medteal-900 text-white py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-medteal-800 border border-medteal-600/50 text-medteal-100 text-xs font-semibold uppercase tracking-wider mb-4">
+              <i class="fa-solid fa-stethoscope"></i> Clinical & Home Nursing Care
+            </div>
+            <h1 class="font-serif text-3xl sm:text-5xl font-bold">Compassionate Home & Freelance Nursing</h1>
+            <p class="text-medteal-100 mt-3 max-w-2xl text-sm sm:text-base">Professional, dignified, patient-centered nursing care delivered in the comfort of your home or hotel by Felicien Ntakirutimana, an experienced clinical nurse.</p>
+          </div>
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl overflow-hidden border border-white/20 shadow-2xl">
+              <img src="/images/2t-office-first-aid.jpg" alt="2T Reggae Man leading First Aid and clinical care training" class="w-full h-52 sm:h-60 object-cover object-center" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+        <!-- Emergency Disclaimer Banner -->
+        <div class="bg-red-50 border-l-4 border-red-600 rounded-r-2xl p-5 shadow-sm flex items-start gap-4">
+          <div class="w-10 h-10 rounded-full bg-red-100 text-red-700 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+          </div>
+          <div>
+            <h2 class="font-bold text-red-900 text-sm sm:text-base">Important Medical Emergency Disclaimer</h2>
+            <p class="text-xs sm:text-sm text-red-800 mt-1 leading-relaxed">
+              Home and freelance nursing services <strong>complement—and never replace—emergency hospital care or physician diagnosis</strong>. If you or a loved one are experiencing chest pain, severe bleeding, difficulty breathing, stroke symptoms, or any life-threatening emergency, immediately call local emergency services (<strong>Rwanda: 912</strong> | <strong>Kenya: 999 / 112</strong> | <strong>Uganda: 911 / 999</strong> | <strong>Tanzania: 112 / 114</strong>) or proceed to the nearest hospital emergency department.
+            </p>
+          </div>
+        </div>
+
+        <!-- Clinical Credentials & East Africa Compliance Box -->
+        <div class="bg-white rounded-2xl p-6 sm:p-8 border border-medteal-600/20 shadow-sm grid lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-8 space-y-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3 py-1 rounded-full bg-medteal-100 text-medteal-800 text-xs font-bold">King Faisal Hospital Kigali Experience</span>
+              <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold flex items-center gap-1.5">
+                <i class="fa-solid fa-shield-halved text-medteal-600"></i> Active License Verification Available Upon Request
+              </span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-slate-900">East Africa Jurisdictional Practice Notice</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              While Felicien operates across East Africa for music and hospitality, <strong>hands-on clinical nursing procedures are strictly performed only in jurisdictions where active national nursing council registration is held</strong>—respecting the <strong>National Council of Nurses and Midwives (NCNM, Rwanda)</strong>, <strong>Nursing Council of Kenya (NCK)</strong>, <strong>Uganda Nurses and Midwives Council (UNMC)</strong>, and <strong>Tanzania Nursing and Midwifery Council (TNMC)</strong>. In jurisdictions outside active clinical registration, requests are supported strictly through non-clinical wellness guidance or trusted referrals to locally licensed nursing practitioners.
+            </p>
+          </div>
+          <div class="lg:col-span-4 bg-medteal-50 rounded-xl p-5 border border-medteal-100 space-y-2.5">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-medteal-900">Clinical Standards</h4>
+            <ul class="text-xs text-slate-700 space-y-2">
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-medteal-600"></i> Sterile single-use clinical consumables</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-medteal-600"></i> Physician-order verification for injections</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-medteal-600"></i> Strict patient confidentiality & data privacy</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-medteal-600"></i> Multilingual bedside care (EN, RW, SW, FR)</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 4 Service Cards -->
+        <div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 mb-6">Nursing & Care Services</h2>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:border-medteal-600 transition-colors">
+              <div class="w-11 h-11 rounded-xl bg-medteal-50 text-medteal-700 flex items-center justify-center text-lg mb-4">
+                <i class="fa-solid fa-bandage"></i>
+              </div>
+              <h3 class="font-bold text-slate-900 text-base">Post-Operative Wound & Dressing Care</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">Aseptic surgical dressing changes, suture monitoring, and infection-prevention checks following hospital discharge.</p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:border-medteal-600 transition-colors">
+              <div class="w-11 h-11 rounded-xl bg-medteal-50 text-medteal-700 flex items-center justify-center text-lg mb-4">
+                <i class="fa-solid fa-heart-circle-check"></i>
+              </div>
+              <h3 class="font-bold text-slate-900 text-base">Vital Signs & Chronic Care Monitoring</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">Routine blood pressure, blood glucose, oxygen saturation, and wellness tracking for hypertension & diabetes management.</p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:border-medteal-600 transition-colors">
+              <div class="w-11 h-11 rounded-xl bg-medteal-50 text-medteal-700 flex items-center justify-center text-lg mb-4">
+                <i class="fa-solid fa-syringe"></i>
+              </div>
+              <h3 class="font-bold text-slate-900 text-base">Physician-Ordered Injections & Adherence</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">Safe administration of prescribed IM/SC injections and structured medication adherence support per doctor’s orders.</p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:border-medteal-600 transition-colors">
+              <div class="w-11 h-11 rounded-xl bg-medteal-50 text-medteal-700 flex items-center justify-center text-lg mb-4">
+                <i class="fa-solid fa-hand-holding-medical"></i>
+              </div>
+              <h3 class="font-bold text-slate-900 text-base">Scheduled Home & Hotel Companion Nursing</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">Dedicated bedside support for elderly relatives, recovering patients, or international travelers needing reassuring care.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Privacy-First Non-Clinical Callback Form -->
+        <div class="bg-white rounded-3xl p-6 sm:p-10 border border-medteal-600/25 shadow-sm">
+          <div class="max-w-3xl mb-6">
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-medteal-700">
+              <i class="fa-solid fa-lock"></i> Privacy-First Callback Request
+            </span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Schedule a Confidential Nursing Callback</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+              <strong>Do not enter medical histories, diagnoses, or sensitive health records on this web form.</strong> In compliance with <strong>Rwanda Law No. 058/2021</strong>, <strong>Kenya ODPC</strong>, and <strong>Uganda NITA-U</strong> data protection standards, this form collects only your contact details and general care category so Felicien can call you directly.
+            </p>
+          </div>
+
+          <form id="health-callback-form" onsubmit="handleHealthCallback(event)" class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label for="health-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Full Name *</label>
+              <input id="health-name" type="text" required placeholder="Your full name" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-medteal-600 focus:border-medteal-600 text-sm" />
+            </div>
+
+            <div>
+              <label for="health-phone" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Phone / WhatsApp Number *</label>
+              <input id="health-phone" type="tel" required placeholder="+250 / +254 / +256 / +255..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-medteal-600 focus:border-medteal-600 text-sm" />
+            </div>
+
+            <div>
+              <label for="health-location" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Country & City *</label>
+              <select id="health-location" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-medteal-600 text-sm bg-white">
+                <option value="Rwanda — Kigali">Rwanda — Kigali (Direct Clinical Availability)</option>
+                <option value="Rwanda — Bugesera / Other">Rwanda — Bugesera / Other District</option>
+                <option value="Kenya — Nairobi / Mombasa">Kenya — Nairobi / Mombasa (Wellness / Local Referral)</option>
+                <option value="Uganda — Kampala">Uganda — Kampala (Wellness / Local Referral)</option>
+                <option value="Tanzania — Dar es Salaam / Zanzibar">Tanzania — Dar es Salaam / Zanzibar (Wellness / Local Referral)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="health-category" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">General Service Category *</label>
+              <select id="health-category" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-medteal-600 text-sm bg-white">
+                <option>Post-Operative Wound & Dressing Care</option>
+                <option>Vital Signs & Chronic Care Monitoring</option>
+                <option>Physician-Ordered Injections & Adherence</option>
+                <option>Scheduled Home / Hotel Companion Nursing</option>
+                <option>General Care Consultation / Local Referral</option>
+              </select>
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="health-window" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Preferred Callback Window *</label>
+              <select id="health-window" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-medteal-600 text-sm bg-white">
+                <option>Morning (8:00 AM – 12:00 PM EAT)</option>
+                <option>Afternoon (12:00 PM – 4:00 PM EAT)</option>
+                <option>Evening (4:00 PM – 8:00 PM EAT)</option>
+                <option>As Soon As Possible (Non-Emergency)</option>
+              </select>
+            </div>
+
+            <div class="sm:col-span-2">
+              <label class="flex items-start gap-3 cursor-pointer">
+                <input id="health-consent" type="checkbox" required class="mt-1 w-4 h-4 rounded text-medteal-600 focus:ring-medteal-600 border-slate-300" />
+                <span class="text-xs text-slate-600 leading-relaxed">
+                  I confirm this is <strong>not a medical emergency</strong>, I have not entered sensitive medical records here, and I consent to be contacted by phone or WhatsApp solely to coordinate nursing care or a licensed local referral.
+                </span>
+              </label>
+            </div>
+
+            <div class="sm:col-span-2 flex justify-end">
+              <button type="submit" class="px-7 py-3.5 rounded-xl bg-medteal-700 hover:bg-medteal-800 text-white font-semibold text-sm shadow-md transition-all flex items-center gap-2">
+                <i class="fa-solid fa-phone-volume"></i> Request Confidential Callback
+              </button>
+            </div>
+          </form>
+
+          <div id="health-callback-success" class="hidden mt-6 p-5 rounded-2xl bg-medteal-50 border border-medteal-600/30 text-medteal-900">
+            <div class="flex items-start gap-3">
+              <i class="fa-solid fa-circle-check text-medteal-600 text-xl mt-0.5"></i>
+              <div>
+                <h4 class="font-bold">Callback Request Logged Securely (<span id="health-callback-ref"></span>)</h4>
+                <p class="text-sm text-medteal-800 mt-1">Thank you. Felicien will reach out during your selected callback window to discuss care availability and next steps privately.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 5. FASHION ("2T STYLE & FOOTWEAR")                                  -->
+    <!-- =================================================================== -->
+    <section id="view-fashion" class="pillar-view bg-sand-100">
+      <div class="bg-stone-950 text-white py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-stone-400">Curated East African Streetwear & Shoes</span>
+            <h1 class="font-serif text-3xl sm:text-5xl font-bold mt-2">2T Style & Footwear</h1>
+            <p class="text-stone-300 mt-3 max-w-2xl text-sm sm:text-base">Hand-picked sneakers, smart casual loafers, Afro-reggae apparel, and official Peace & Love merchandise. Multi-currency pricing with WhatsApp size verification.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <button onclick="openSizeGuideModal()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 text-sm font-medium flex items-center gap-2 transition-colors">
+              <i class="fa-solid fa-ruler-horizontal"></i> EU / UK / US Size Guide
+            </button>
+            <button onclick="toggleCart(true)" class="px-4 py-2.5 rounded-xl bg-white text-stone-950 hover:bg-stone-200 text-sm font-semibold flex items-center gap-2 transition-colors">
+              <i class="fa-solid fa-bag-shopping"></i> View Cart (<span class="cart-count-inline">0</span>)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+          <div class="flex flex-wrap gap-2" id="fashion-filters">
+            <button onclick="filterFashion('all')" data-filter="all" class="fashion-filter active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-stone-950 text-white">All Collection</button>
+            <button onclick="filterFashion('Footwear')" data-filter="Footwear" class="fashion-filter px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white border border-stone-300 text-stone-700 hover:bg-stone-200">Footwear</button>
+            <button onclick="filterFashion('Apparel')" data-filter="Apparel" class="fashion-filter px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white border border-stone-300 text-stone-700 hover:bg-stone-200">Apparel</button>
+            <button onclick="filterFashion('Official 2T Merch')" data-filter="Official 2T Merch" class="fashion-filter px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white border border-stone-300 text-stone-700 hover:bg-stone-200">Official 2T Merch</button>
+          </div>
+          <p class="text-xs text-stone-500">
+            <i class="fa-solid fa-truck-fast mr-1"></i> Ships across Kigali, Nairobi, Kampala & Dar es Salaam
+          </p>
+        </div>
+
+        <div id="fashion-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 6. TOURISM ("DISCOVER EAST AFRICA WITH 2T")                         -->
+    <!-- =================================================================== -->
+    <section id="view-tourism" class="pillar-view bg-sand-50">
+      <div class="bg-forest-950 text-white py-14 relative overflow-hidden">
+        <div class="absolute right-0 top-0 w-96 h-96 bg-terracotta-500/20 blur-3xl rounded-full pointer-events-none"></div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold-400">Your Musician-Nurse Host Across East Africa</span>
+          <h1 class="font-serif text-3xl sm:text-5xl font-bold mt-2">Discover East Africa with 2T</h1>
+          <p class="text-stone-300 mt-3 max-w-2xl text-sm sm:text-base">Experience Kigali’s hills, Bugesera’s Rastafari Garden, Nairobi’s reggae culture, Mombasa’s coast, and Zanzibar’s rhythms—guided with warmth, musical storytelling, and the reassuring presence of a trained nurse.</p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
+        <div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest-950 mb-6">Curated Cultural & Music Experiences</h2>
+          <div id="tourism-grid" class="grid md:grid-cols-2 gap-6"></div>
+        </div>
+
+        <!-- Travel Vlog & Media Gallery -->
+        <div>
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-[0.2em] text-terracotta-600">On The Road</span>
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest-950 mt-1">Travel Vlogs & Visual Diaries</h2>
+            </div>
+            <a href="https://youtube.com/@2t_reggae_man" target="_blank" rel="noopener" class="text-sm font-semibold text-forest-700 hover:text-terracotta-600">
+              Watch more on YouTube <i class="fa-solid fa-arrow-up-right-from-square text-xs ml-1"></i>
+            </a>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-6">
+            <div class="bg-white rounded-2xl overflow-hidden border border-stone-200 shadow-sm group hover:shadow-lg transition-all">
+              <div class="aspect-video relative overflow-hidden bg-rasta-obsidian">
+                <img src="/images/tourism-kigali.svg" alt="Visit Rwanda Bugesera & Nyamata Vlog" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent flex items-end p-5">
+                  <div>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rasta-red text-white text-[11px] font-bold mb-2">
+                      <i class="fa-brands fa-youtube"></i> 5.2K Views
+                    </span>
+                    <h3 class="font-serif text-lg font-bold text-white">#VisitRwanda: Bugesera & Nyamata</h3>
+                    <p class="text-xs text-stone-200">Rastafari Garden & Heritage Trail Vlog</p>
+                  </div>
+                </div>
+              </div>
+              <div class="p-5">
+                <p class="text-sm text-stone-600 leading-relaxed">2T’s popular travel vlog exploring Nyamata, Bugesera’s peaceful landscapes, and the welcoming Rastafari Garden community.</p>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl overflow-hidden border border-stone-200 shadow-sm group hover:shadow-lg transition-all">
+              <div class="aspect-video relative overflow-hidden bg-rasta-obsidian">
+                <img src="/images/tourism-zanzibar.svg" alt="Mombasa Kigali Nairobi Zanzibar Road Diary" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent flex items-end p-5">
+                  <div>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rasta-gold text-rasta-obsidian text-[11px] font-bold mb-2">
+                      <i class="fa-solid fa-route"></i> Regional Diary
+                    </span>
+                    <h3 class="font-serif text-lg font-bold text-white">Mombasa – Kigali – Zanzibar</h3>
+                    <p class="text-xs text-stone-200">Cross-Border Music & Coastal Travel</p>
+                  </div>
+                </div>
+              </div>
+              <div class="p-5">
+                <p class="text-sm text-stone-600 leading-relaxed">Behind-the-scenes road journeys connecting coastal Kenya, Nairobi’s Vybez Radio studios, Stone Town Zanzibar, and Kigali’s live acoustic stages.</p>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl overflow-hidden border border-stone-200 shadow-sm group hover:shadow-lg transition-all">
+              <div class="aspect-video relative overflow-hidden bg-rasta-obsidian">
+                <img src="/images/hero-2t-reggae.svg" alt="Rwanda Kigali ft Sine Jahlove" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent flex items-end p-5">
+                  <div>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rasta-green text-white text-[11px] font-bold mb-2">
+                      <i class="fa-solid fa-music"></i> Mar 2026 Anthem
+                    </span>
+                    <h3 class="font-serif text-lg font-bold text-white">“Rwanda Kigali” ft. Sine Jahlove</h3>
+                    <p class="text-xs text-stone-200">Musical Love Letter to the Land of a Thousand Hills</p>
+                  </div>
+                </div>
+              </div>
+              <div class="p-5">
+                <p class="text-sm text-stone-600 leading-relaxed">A visual and musical celebration of Kigali’s cleanliness, hospitality, hills, and vibrant cultural spirit.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Practical East Africa Travel Prep & Licensing Card -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm grid lg:grid-cols-2 gap-8">
+          <div class="space-y-3">
+            <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-forest-700">
+              <i class="fa-solid fa-passport"></i> East Africa Travel Prep
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-forest-950">East Africa Tourist Visa (EATV) Guide</h3>
+            <p class="text-sm text-stone-600 leading-relaxed">
+              Planning a multi-country cultural circuit? The <strong>East Africa Tourist Visa ($100 USD)</strong> grants <strong>90 days, multiple-entry</strong> travel across <strong>Kenya, Uganda, and Rwanda</strong> (apply through your first country of entry). Please note:
+            </p>
+            <ul class="text-sm text-stone-700 space-y-1.5 pt-1">
+              <li class="flex items-start gap-2"><i class="fa-solid fa-circle-info text-gold-600 mt-1 text-xs"></i> <span><strong>Tanzania & Zanzibar</strong> require a separate Tanzanian eVisa.</span></li>
+              <li class="flex items-start gap-2"><i class="fa-solid fa-circle-info text-gold-600 mt-1 text-xs"></i> <span>The EATV is strictly for tourism and does not permit local employment.</span></li>
+            </ul>
+          </div>
+
+          <div class="bg-sand-50 rounded-2xl p-6 border border-stone-200/80 space-y-3">
+            <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-terracotta-600">
+              <i class="fa-solid fa-shield-halved"></i> Transparent Regional Licensing
+            </div>
+            <h3 class="font-serif text-xl font-bold text-forest-950">National Tourism Compliance</h3>
+            <p class="text-sm text-stone-600 leading-relaxed">
+              Tourism licensing in East Africa is regulated nationally. Commercial tour logistics, national park permits, and transport are executed in alignment with local authorities—<strong>RDB</strong> (Rwanda), <strong>TRA</strong> (Kenya), <strong>UTB</strong> (Uganda), and <strong>TALA</strong> (Tanzania)—either directly where licensed or in partnership with vetted, locally licensed tour operators.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 7. SUPPORT / DONATION ("FUEL PEACE & LOVE OUTREACH")                -->
+    <!-- =================================================================== -->
+    <section id="view-support" class="pillar-view bg-amber-50/40">
+      <div class="bg-gradient-to-br from-rasta-obsidian via-rasta-greenDark to-rasta-redDark text-white py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7">
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-rasta-gold">Community Impact & Patronage • Amahoro n'Urukundo</span>
+            <h1 class="font-serif text-3xl sm:text-5xl font-bold mt-2">Fuel Peace & Love Outreach</h1>
+            <p class="text-stone-200 mt-3 max-w-2xl text-sm sm:text-base">Stand with 2T Reggae Man in uplifting orphaned youth, funding acoustic music workshops, supporting widows and vulnerable families, and keeping independent conscious reggae alive across East Africa.</p>
+          </div>
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl overflow-hidden border border-rasta-gold/30 shadow-2xl">
+              <img src="/images/merch-peace-love-tees.jpg" alt="Peace and Love and Amani na Upendo Community Outreach" class="w-full h-52 sm:h-60 object-cover object-top" />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="rasta-ribbon"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
+        <div class="bg-white border-l-4 border-amber-500 rounded-r-2xl p-5 shadow-sm flex items-start gap-4">
+          <i class="fa-solid fa-scale-balanced text-amber-600 text-xl mt-0.5"></i>
+          <div>
+            <h2 class="font-bold text-stone-900 text-sm sm:text-base">Transparency & Governance Disclosure (RGB Alignment)</h2>
+            <p class="text-xs sm:text-sm text-stone-600 mt-1 leading-relaxed">
+              Contributions made directly on this page are <strong>independent artist patronage and grassroots community outreach support</strong> led personally by Felicien Ntakirutimana—not tax-deductible donations to a formally registered NGO under the Rwanda Governance Board (RGB). For structured community drives requiring public donation tracking, we utilize verified public-ledger platforms below.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-6">
+            <div>
+              <h2 class="font-serif text-2xl font-bold text-forest-950">Choose Your Support Tier</h2>
+              <p class="text-xs sm:text-sm text-stone-500 mt-1">Amounts automatically display in your selected currency (<strong class="active-currency-label">USD</strong>).</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-3.5" id="donation-tiers"></div>
+
+            <div>
+              <label for="custom-donation-usd" class="block text-xs font-semibold uppercase tracking-wider text-stone-600 mb-1.5">Or Enter Custom Amount (USD Base)</label>
+              <div class="relative">
+                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-stone-500 font-bold">$</span>
+                <input type="number" id="custom-donation-usd" min="1" placeholder="Enter custom USD amount" oninput="selectCustomDonation(this.value)" class="w-full pl-9 pr-4 py-3 rounded-xl border border-stone-300 focus:ring-2 focus:ring-amber-500 text-sm" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-stone-600 mb-2">Select East Africa / Global Payment Method</label>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="donation-methods">
+                <button type="button" onclick="selectDonationMethod('M-Pesa')" data-method="M-Pesa" class="don-method active py-3 px-3 rounded-xl border-2 border-forest-900 bg-forest-50 text-xs font-bold text-forest-950">M-Pesa</button>
+                <button type="button" onclick="selectDonationMethod('MTN MoMo')" data-method="MTN MoMo" class="don-method py-3 px-3 rounded-xl border-2 border-stone-200 bg-white text-xs font-bold text-stone-700 hover:border-stone-400">MTN MoMo</button>
+                <button type="button" onclick="selectDonationMethod('Airtel Money')" data-method="Airtel Money" class="don-method py-3 px-3 rounded-xl border-2 border-stone-200 bg-white text-xs font-bold text-stone-700 hover:border-stone-400">Airtel Money</button>
+                <button type="button" onclick="selectDonationMethod('Visa / Mastercard')" data-method="Visa / Mastercard" class="don-method py-3 px-3 rounded-xl border-2 border-stone-200 bg-white text-xs font-bold text-stone-700 hover:border-stone-400">Visa / Card</button>
+              </div>
+            </div>
+
+            <form onsubmit="handleDonationSubmit(event)" class="space-y-4 pt-2">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <input type="text" id="donor-name" required placeholder="Your Name (or 'Anonymous')" class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:ring-2 focus:ring-amber-500 text-sm" />
+                <input type="text" id="donor-contact" required placeholder="Phone (for MoMo/M-Pesa) or Email" class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:ring-2 focus:ring-amber-500 text-sm" />
+              </div>
+              <button type="submit" class="w-full py-4 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm sm:text-base shadow-lg transition-all flex items-center justify-center gap-2">
+                <i class="fa-solid fa-heart"></i>
+                <span>Complete Support — <span id="donation-btn-amount">$25</span> via <span id="donation-btn-method">M-Pesa</span></span>
+              </button>
+            </form>
+
+            <div id="donation-success" class="hidden p-5 rounded-2xl bg-forest-50 border border-forest-600/30 text-forest-900">
+              <div class="flex items-start gap-3">
+                <i class="fa-solid fa-hands-praying text-gold-600 text-xl mt-0.5"></i>
+                <div>
+                  <h4 class="font-bold">Asante Sana / Murakoze Cyane!</h4>
+                  <p id="donation-success-msg" class="text-sm text-forest-800 mt-1"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-5">
+            <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-sm">
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Rwanda Public Ledger</span>
+                <i class="fa-solid fa-receipt text-stone-400"></i>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-forest-950">SenteMe Community Drives</h3>
+              <p class="text-sm text-stone-600 mt-2 leading-relaxed">
+                For Rwanda-focused orphanage visits and local youth workshops, SenteMe provides transparent MTN MoMo & Airtel Money collection with an open public contribution ledger.
+              </p>
+              <a href="https://senteme.com" target="_blank" rel="noopener" class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-forest-800 hover:text-amber-700">
+                Explore SenteMe Platform <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+              </a>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-sm">
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">East Africa & Diaspora</span>
+                <i class="fa-solid fa-earth-africa text-stone-400"></i>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-forest-950">M-Changa Africa</h3>
+              <p class="text-sm text-stone-600 mt-2 leading-relaxed">
+                For pan-East African fundraisers across Kenya, Uganda, Tanzania, and the diaspora, M-Changa enables verified M-Pesa, mobile money, and global card contributions with transparent reporting.
+              </p>
+              <a href="https://mchanga.africa" target="_blank" rel="noopener" class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-forest-800 hover:text-emerald-700">
+                Visit M-Changa Africa <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- GLOBAL FOOTER                                                         -->
+  <!-- ===================================================================== -->
+  <div class="rasta-ribbon"></div>
+  <footer class="bg-rasta-obsidian text-stone-300 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid md:grid-cols-12 gap-10">
+        <div class="md:col-span-5 space-y-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-rasta-red via-rasta-gold to-rasta-green p-[2px] shrink-0">
+              <img src="/images/2t-logo.jpg" alt="2T Reggae Man Official Logo" class="w-full h-full rounded-[10px] bg-black object-cover object-center" />
+            </div>
+            <span class="font-bold tracking-wider text-white text-base">2T REGGAE MAN</span>
+          </div>
+          <p class="text-sm text-stone-400 leading-relaxed max-w-sm">
+            Felicien Ntakirutimana — Roots Reggae Artist, Clinical Nurse, Cultural Tourism Host & Fashion Entrepreneur serving Kenya, Rwanda, Uganda, and Tanzania/Zanzibar.
+          </p>
+          <p class="text-xs uppercase tracking-widest text-gold-400 font-semibold">“Healing Body, Soul, and Journey.”</p>
+        </div>
+
+        <div class="md:col-span-3 space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-widest text-white">Explore Pillars</h4>
+          <ul class="space-y-2 text-sm">
+            <li><button onclick="navigateTo('bio')" class="hover:text-gold-400 transition-colors">Biography & EPK</button></li>
+            <li><button onclick="navigateTo('music')" class="hover:text-gold-400 transition-colors">Music & Live Booking</button></li>
+            <li><button onclick="navigateTo('health')" class="hover:text-gold-400 transition-colors">Home & Freelance Nursing</button></li>
+            <li><button onclick="navigateTo('fashion')" class="hover:text-gold-400 transition-colors">2T Style & Footwear</button></li>
+            <li><button onclick="navigateTo('tourism')" class="hover:text-gold-400 transition-colors">East Africa Tourism</button></li>
+            <li><button onclick="navigateTo('support')" class="hover:text-gold-400 transition-colors">Support & Outreach</button></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4 space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-widest text-white">Direct Contacts</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li class="flex items-center gap-2.5">
+              <i class="fa-solid fa-envelope text-gold-400 w-4"></i>
+              <a href="mailto:ntakirutimanaf@gmail.com" class="hover:text-white">ntakirutimanaf@gmail.com</a>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i class="fa-solid fa-briefcase text-gold-400 w-4"></i>
+              <a href="mailto:booking@2treggaeman.com" class="hover:text-white">booking@2treggaeman.com</a>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i class="fa-brands fa-whatsapp text-gold-400 w-4"></i>
+              <a href="https://wa.me/250788519849" target="_blank" rel="noopener" class="hover:text-white">+250 788 519 849</a>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i class="fa-solid fa-phone text-gold-400 w-4"></i>
+              <a href="tel:+250788227700" class="hover:text-white">+250 788 227 700</a>
+            </li>
+          </ul>
+
+          <div class="flex items-center gap-3 pt-3">
+            <a href="https://youtube.com/@2t_reggae_man" target="_blank" rel="noopener" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-gold-500 hover:text-forest-950 flex items-center justify-center transition-colors" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="https://instagram.com" target="_blank" rel="noopener" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-gold-500 hover:text-forest-950 flex items-center justify-center transition-colors" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://facebook.com" target="_blank" rel="noopener" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-gold-500 hover:text-forest-950 flex items-center justify-center transition-colors" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://wa.me/250788519849" target="_blank" rel="noopener" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-gold-500 hover:text-forest-950 flex items-center justify-center transition-colors" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-400">
+        <p>© 2026 2T Reggae Man (Felicien Ntakirutimana). All rights reserved.</p>
+        <div class="flex items-center gap-4">
+          <span>Operating across Kenya • Rwanda • Uganda • Tanzania / Zanzibar</span>
+          <a href="/admin" class="text-stone-500 hover:text-gold-400 transition-colors flex items-center gap-1">
+            <i class="fa-solid fa-lock text-[10px]"></i> Management Desk
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- STICKY MOBILE BOTTOM ACTION BAR                                       -->
+  <!-- ===================================================================== -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-forest-950/95 backdrop-blur-md border-t border-white/15 px-2 py-2 grid grid-cols-4 gap-1 text-white" aria-label="Mobile Quick Actions">
+    <button onclick="navigateTo('music')" class="flex flex-col items-center justify-center py-1 rounded-lg hover:bg-white/10">
+      <i class="fa-solid fa-music text-gold-400 text-base"></i>
+      <span class="text-[11px] font-medium mt-0.5">Listen</span>
+    </button>
+    <button onclick="navigateTo('fashion')" class="flex flex-col items-center justify-center py-1 rounded-lg hover:bg-white/10">
+      <i class="fa-solid fa-bag-shopping text-gold-400 text-base"></i>
+      <span class="text-[11px] font-medium mt-0.5">Shop</span>
+    </button>
+    <button onclick="navigateTo('tourism')" class="flex flex-col items-center justify-center py-1 rounded-lg hover:bg-white/10">
+      <i class="fa-solid fa-calendar-check text-gold-400 text-base"></i>
+      <span class="text-[11px] font-medium mt-0.5">Book</span>
+    </button>
+    <a href="https://wa.me/250788519849?text=Hello%202T%20Reggae%20Man%2C%20I%20am%20reaching%20out%20from%20your%20official%20website." target="_blank" rel="noopener" class="flex flex-col items-center justify-center py-1 rounded-lg bg-emerald-600/90 hover:bg-emerald-500">
+      <i class="fa-brands fa-whatsapp text-white text-base"></i>
+      <span class="text-[11px] font-semibold mt-0.5">WhatsApp</span>
+    </a>
+  </nav>
+
+  <!-- ===================================================================== -->
+  <!-- SLIDE-OVER SHOPPING CART DRAWER                                       -->
+  <!-- ===================================================================== -->
+  <div id="cart-overlay" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex justify-end">
+    <div class="w-full max-w-md bg-white h-full shadow-2xl flex flex-col">
+      <div class="p-5 border-b border-stone-200 flex items-center justify-between">
+        <div>
+          <h3 class="font-serif text-xl font-bold text-stone-950">Your 2T Style Bag</h3>
+          <p class="text-xs text-stone-500">Prices shown in <strong class="active-currency-label">USD</strong></p>
+        </div>
+        <button onclick="toggleCart(false)" class="p-2 rounded-lg hover:bg-stone-100 text-stone-600" aria-label="Close cart">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+
+      <div class="p-5 bg-sand-50 border-t border-stone-200 space-y-4">
+        <div>
+          <label for="shipping-zone" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">East Africa Shipping Zone</label>
+          <select id="shipping-zone" onchange="renderCart()" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-xs sm:text-sm">
+            <option value="kigali" data-fee="3">Kigali (Same/Next-Day Courier — $3 base)</option>
+            <option value="nairobi" data-fee="12">Nairobi (2–4 Business Days — $12 base)</option>
+            <option value="kampala" data-fee="10">Kampala (2–3 Business Days — $10 base)</option>
+            <option value="dar" data-fee="15">Dar es Salaam / Zanzibar (3–5 Days — $15 base)</option>
+          </select>
+          <p class="text-[11px] text-stone-500 mt-1.5 leading-snug">
+            <i class="fa-solid fa-circle-info mr-1"></i> Cross-border East Africa orders may incur local customs duties upon arrival unless fulfilled locally during 2T’s regional tour stops.
+          </p>
+        </div>
+
+        <div class="space-y-1.5 text-sm">
+          <div class="flex justify-between text-stone-600">
+            <span>Subtotal</span>
+            <span id="cart-subtotal" class="font-semibold">$0</span>
+          </div>
+          <div class="flex justify-between text-stone-600">
+            <span>Estimated Shipping</span>
+            <span id="cart-shipping" class="font-semibold">$0</span>
+          </div>
+          <div class="flex justify-between text-base font-bold text-stone-950 pt-2 border-t border-stone-200">
+            <span>Total</span>
+            <span id="cart-total">$0</span>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <label for="checkout-gateway" class="sr-only">Payment Gateway</label>
+          <select id="checkout-gateway" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-xs font-semibold">
+            <option>M-Pesa (Kenya / Tanzania via Flutterwave / DPO)</option>
+            <option>MTN MoMo (Rwanda / Uganda via Flutterwave / DPO)</option>
+            <option>Airtel Money (Pan-East Africa)</option>
+            <option>Visa / Mastercard (Global via DPO Pay)</option>
+          </select>
+          <button onclick="handleCartCheckout()" class="w-full py-3.5 rounded-xl bg-stone-950 hover:bg-stone-800 text-white font-semibold text-sm shadow transition-colors flex items-center justify-center gap-2">
+            <i class="fa-solid fa-lock text-xs"></i> Proceed to Pan-EA Checkout
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: ELECTRONIC PRESS KIT (EPK)                                   -->
+  <!-- ===================================================================== -->
+  <div id="epk-modal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[88vh] overflow-y-auto shadow-2xl p-6 sm:p-8 space-y-6">
+      <div class="flex items-start justify-between gap-4 border-b border-stone-200 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-terracotta-600">Media & Promoters</span>
+          <h3 class="font-serif text-2xl font-bold text-forest-950 mt-0.5">Electronic Press Kit (EPK)</h3>
+        </div>
+        <button onclick="closeModal('epk-modal')" class="p-2 rounded-lg hover:bg-stone-100 text-stone-500" aria-label="Close EPK modal"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-stone-500">Short Bio (Promoters / Radio)</h4>
+          <button onclick="copyText('epk-short-bio', 'Short bio copied!')" class="text-xs font-semibold text-forest-700 hover:text-terracotta-600 flex items-center gap-1">
+            <i class="fa-regular fa-copy"></i> Copy Short Bio
+          </button>
+        </div>
+        <p id="epk-short-bio" class="text-sm text-stone-700 bg-sand-50 p-4 rounded-xl border border-stone-200 leading-relaxed">
+          2T Reggae Man (Felicien Ntakirutimana) is a Rwandan-born East African roots reggae singer, acoustic guitarist, and clinical nurse operating across Kenya, Rwanda, Uganda, and Tanzania/Zanzibar. Known for his 2013 debut album "Peace and Love", collaborations with Kenya's Nazizi ("Champion Woman") and Warriors From The East ("Salamu"), Zanzibar Reggae Festival appearances, and his 2026 Acoustic Guitar EP, 2T embodies one mission: healing body, soul, and journey.
+        </p>
+      </div>
+
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-stone-500">Full Press Bio</h4>
+          <button onclick="copyText('epk-long-bio', 'Full press bio copied!')" class="text-xs font-semibold text-forest-700 hover:text-terracotta-600 flex items-center gap-1">
+            <i class="fa-regular fa-copy"></i> Copy Full Bio
+          </button>
+        </div>
+        <p id="epk-long-bio" class="text-sm text-stone-700 bg-sand-50 p-4 rounded-xl border border-stone-200 leading-relaxed">
+          Born Felicien Ntakirutimana on August 1, 1984 in Rwanda, 2T Reggae Man began singing in Kabuga church choirs before surviving the 1994 genocide at age ten. Taking his stage name from the two "T"s in his childhood nickname "Tonton" (uncle), he launched his solo career in 2005 with "Shoot the Aids." Balancing clinical nursing at Kigali's King Faisal Hospital with founding the Music for Peace and Development band, 2T has performed across Rwanda's 11-venue Peace and Love tour, Nairobi's Vybez Radio, and the 2021 & 2024 Zanzibar Reggae Festivals. His 2026 releases include "Rwanda Kigali" ft. Sine Jahlove and an intimate Acoustic Guitar EP.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-2.5">
+        <button onclick="downloadEpkText()" class="px-4 py-2.5 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-xs font-semibold flex items-center gap-2">
+          <i class="fa-solid fa-download"></i> Download EPK (.txt)
+        </button>
+        <button onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-sand-100 hover:bg-sand-200 text-stone-800 text-xs font-semibold flex items-center gap-2">
+          <i class="fa-solid fa-print"></i> Print / Save PDF
+        </button>
+      </div>
+
+      <div class="bg-forest-950 text-white rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="text-xs space-y-1">
+          <p class="text-gold-400 font-bold uppercase tracking-wider">Press & Booking Contacts</p>
+          <p>Email: booking@2treggaeman.com | ntakirutimanaf@gmail.com</p>
+          <p>WhatsApp / Direct: +250 788 519 849 / +250 788 227 700</p>
+        </div>
+        <button onclick="closeModal('epk-modal'); navigateTo('music')" class="px-4 py-2.5 rounded-xl bg-gold-500 text-forest-950 font-semibold text-xs shrink-0">Go to Booking Form</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: EU / UK / US SHOE SIZE GUIDE                                 -->
+  <!-- ===================================================================== -->
+  <div id="size-guide-modal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl p-6 sm:p-8 space-y-5">
+      <div class="flex items-center justify-between border-b border-stone-200 pb-3">
+        <h3 class="font-serif text-xl font-bold text-stone-950">Footwear Size Guide (EU / UK / US)</h3>
+        <button onclick="closeModal('size-guide-modal')" class="p-2 rounded-lg hover:bg-stone-100 text-stone-500" aria-label="Close size guide"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-left border-collapse">
+          <thead>
+            <tr class="bg-stone-100 text-stone-700 text-xs uppercase">
+              <th class="py-2.5 px-3 rounded-l-lg">EU</th>
+              <th class="py-2.5 px-3">UK</th>
+              <th class="py-2.5 px-3">US Men</th>
+              <th class="py-2.5 px-3 rounded-r-lg">Foot Length (cm)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-stone-100 text-stone-700">
+            <tr><td class="py-2 px-3 font-semibold">39</td><td class="py-2 px-3">5.5</td><td class="py-2 px-3">6.5</td><td class="py-2 px-3">24.5 cm</td></tr>
+            <tr><td class="py-2 px-3 font-semibold">40</td><td class="py-2 px-3">6.5</td><td class="py-2 px-3">7.5</td><td class="py-2 px-3">25.1 cm</td></tr>
+            <tr><td class="py-2 px-3 font-semibold">41</td><td class="py-2 px-3">7</td><td class="py-2 px-3">8</td><td class="py-2 px-3">25.8 cm</td></tr>
+            <tr><td class="py-2 px-3 font-semibold">42</td><td class="py-2 px-3">8</td><td class="py-2 px-3">9</td><td class="py-2 px-3">26.5 cm</td></tr>
+            <tr><td class="py-2 px-3 font-semibold">43</td><td class="py-2 px-3">9</td><td class="py-2 px-3">10</td><td class="py-2 px-3">27.2 cm</td></tr>
+            <tr><td class="py-2 px-3 font-semibold">44</td><td class="py-2 px-3">9.5</td><td class="py-2 px-3">10.5</td><td class="py-2 px-3">27.9 cm</td></tr>
+            <tr><td class="py-2 px-3 font-semibold">45</td><td class="py-2 px-3">10.5</td><td class="py-2 px-3">11.5</td><td class="py-2 px-3">28.6 cm</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-xs text-stone-500">Between sizes? Message 2T directly on WhatsApp (+250 788 519 849) for live stock & fit verification before checkout.</p>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: TOURISM EXPERIENCE INQUIRY                                   -->
+  <!-- ===================================================================== -->
+  <div id="tourism-modal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl p-6 sm:p-8 space-y-5">
+      <div class="flex items-start justify-between border-b border-stone-200 pb-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-terracotta-600">Inquire / Book Experience</span>
+          <h3 id="tourism-modal-title" class="font-serif text-xl font-bold text-forest-950 mt-0.5">Experience Title</h3>
+        </div>
+        <button onclick="closeModal('tourism-modal')" class="p-2 rounded-lg hover:bg-stone-100 text-stone-500" aria-label="Close tourism modal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div id="tourism-form-view">
+        <form id="tourism-inquiry-form" onsubmit="handleTourismInquiry(event)" class="space-y-4">
+          <input id="tourism-name" type="text" required placeholder="Your Full Name *" class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm" />
+          <input id="tourism-contact" type="text" required placeholder="Email or WhatsApp Number *" class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm" />
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="tourism-date" class="block text-[11px] font-semibold text-stone-500 mb-1">Preferred Date</label>
+              <input id="tourism-date" type="date" required class="w-full px-3 py-2.5 rounded-xl border border-stone-300 text-sm" />
+            </div>
+            <div>
+              <label for="tourism-travelers" class="block text-[11px] font-semibold text-stone-500 mb-1">Travelers</label>
+              <input id="tourism-travelers" type="number" min="1" max="20" value="2" required class="w-full px-3 py-2.5 rounded-xl border border-stone-300 text-sm" />
+            </div>
+          </div>
+          <textarea id="tourism-notes" rows="3" placeholder="Any special interests (acoustic night, Rastafari Garden, multi-country visa tips, dietary/wellness notes)..." class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm"></textarea>
+          <button type="submit" class="w-full py-3.5 rounded-xl bg-forest-900 hover:bg-forest-800 text-gold-400 font-semibold text-sm transition-colors">
+            Send Experience Inquiry
+          </button>
+        </form>
+      </div>
+
+      <div id="tourism-success-view" class="hidden text-center py-4 space-y-4">
+        <div class="w-14 h-14 mx-auto rounded-full bg-forest-50 text-forest-700 flex items-center justify-center text-2xl">
+          <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <div>
+          <h4 class="font-serif text-xl font-bold text-forest-950">Inquiry Logged!</h4>
+          <p class="text-sm text-stone-600 mt-1">Reference <strong id="tourism-ref-code"></strong> has been saved. 2T will follow up with itinerary details and dates.</p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2.5 justify-center pt-2">
+          <a id="tourism-wa-btn" href="#" target="_blank" rel="noopener" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5">
+            <i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp Now
+          </a>
+          <button onclick="closeModal('tourism-modal')" class="px-5 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-semibold">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 4: FASHION STOREFRONT CHECKOUT & ORDER RECEIPT                  -->
+  <!-- ===================================================================== -->
+  <div id="checkout-modal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl p-6 sm:p-8 space-y-5">
+      <div class="flex items-start justify-between border-b border-stone-200 pb-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-stone-500">2T Style & Footwear</span>
+          <h3 class="font-serif text-xl font-bold text-stone-950 mt-0.5">Complete Your Order</h3>
+        </div>
+        <button onclick="closeModal('checkout-modal')" class="p-2 rounded-lg hover:bg-stone-100 text-stone-500" aria-label="Close checkout modal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div id="checkout-form-view" class="space-y-4">
+        <div class="p-3.5 rounded-xl bg-sand-50 border border-stone-200 text-xs font-semibold text-stone-800" id="checkout-order-summary"></div>
+        <form onsubmit="submitCheckoutOrder(event)" class="space-y-3.5">
+          <div>
+            <label for="checkout-name" class="block text-xs font-semibold text-stone-600 mb-1">Full Name *</label>
+            <input id="checkout-name" type="text" required placeholder="Your full name" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm" />
+          </div>
+          <div>
+            <label for="checkout-contact" class="block text-xs font-semibold text-stone-600 mb-1">Phone (M-Pesa / MoMo / WhatsApp) or Email *</label>
+            <input id="checkout-contact" type="text" required placeholder="+250 / +254 / +256 / +255..." class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm" />
+          </div>
+          <div>
+            <label for="checkout-address" class="block text-xs font-semibold text-stone-600 mb-1">Delivery Address / Pickup Landmark *</label>
+            <input id="checkout-address" type="text" required placeholder="e.g., Kimihurura, Kigali or Westlands, Nairobi" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm" />
+          </div>
+          <button type="submit" class="w-full py-3.5 rounded-xl bg-stone-950 hover:bg-stone-800 text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2">
+            <i class="fa-solid fa-check-double"></i> Place Order & Generate Receipt
+          </button>
+        </form>
+      </div>
+
+      <div id="checkout-receipt-view" class="hidden text-center py-4 space-y-4">
+        <div class="w-14 h-14 mx-auto rounded-full bg-emerald-50 text-emerald-700 flex items-center justify-center text-2xl">
+          <i class="fa-solid fa-bag-shopping"></i>
+        </div>
+        <div>
+          <h4 class="font-serif text-xl font-bold text-stone-950">Order Confirmed!</h4>
+          <p class="text-sm text-stone-600 mt-1">
+            Order <strong id="receipt-order-id"></strong> • Total <strong id="receipt-order-total"></strong>
+          </p>
+          <p class="text-xs text-stone-500 mt-1" id="receipt-order-gateway"></p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2.5 justify-center pt-2">
+          <a id="receipt-wa-btn" href="#" target="_blank" rel="noopener" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5">
+            <i class="fa-brands fa-whatsapp"></i> Confirm Payment on WhatsApp
+          </a>
+          <button onclick="closeModal('checkout-modal')" class="px-5 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-semibold">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TOAST NOTIFICATION                                                    -->
+  <!-- ===================================================================== -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-24 md:bottom-6 right-4 z-50 hidden max-w-sm bg-forest-950 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-gold-500/40 flex items-center gap-3 text-sm">
+    <i id="toast-icon" class="fa-solid fa-circle-check text-gold-400"></i>
+    <span id="toast-message">Action completed</span>
+  </div>
+
+  <!-- Modular Scripts -->
+  <script src="/js/audio-engine.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

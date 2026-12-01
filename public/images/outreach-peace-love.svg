@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="Peace and Love Youth Music Outreach Workshop">
+  <defs>
+    <linearGradient id="outreachBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B2E1A"/>
+      <stop offset="50%" stop-color="#1E1B11"/>
+      <stop offset="100%" stop-color="#45120A"/>
+    </linearGradient>
+    <linearGradient id="rastaBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#C82829"/>
+      <stop offset="33.3%" stop-color="#C82829"/>
+      <stop offset="33.3%" stop-color="#F5B700"/>
+      <stop offset="66.6%" stop-color="#F5B700"/>
+      <stop offset="66.6%" stop-color="#15803D"/>
+      <stop offset="100%" stop-color="#15803D"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#outreachBg)"/>
+
+  <!-- Radiating Rasta Sunbeams -->
+  <g opacity="0.16">
+    <polygon points="600,340 0,0 220,0" fill="#C82829"/>
+    <polygon points="600,340 340,0 560,0" fill="#F5B700"/>
+    <polygon points="600,340 680,0 900,0" fill="#15803D"/>
+    <polygon points="600,340 1000,0 1200,0 1200,140" fill="#F5B700"/>
+  </g>
+
+  <!-- Central Peace & Love Unity Emblem -->
+  <circle cx="600" cy="330" r="195" fill="#0B1810" stroke="url(#rastaBar)" stroke-width="10"/>
+  <circle cx="600" cy="330" r="165" fill="none" stroke="#F5B700" stroke-width="2" stroke-dasharray="8 8" opacity="0.6"/>
+
+  <!-- Djembe Drum Left -->
+  <g transform="translate(495, 335)">
+    <path d="M-42 -58 L42 -58 L22 10 L30 75 L-30 75 L-22 10 Z" fill="#9A4E1A" stroke="#F5B700" stroke-width="2.5"/>
+    <ellipse cx="0" cy="-58" rx="42" ry="12" fill="#F3E5AB"/>
+    <path d="M-34 -48 L34 -48 M-26 -24 L26 -24" stroke="#C82829" stroke-width="4"/>
+  </g>
+
+  <!-- Acoustic Guitar Right -->
+  <g transform="translate(680, 345) rotate(18)">
+    <rect x="-7" y="-155" width="14" height="105" rx="3" fill="#4A1F08"/>
+    <path d="M0 -52 C32 -52 46 -28 36 -4 C28 12 48 26 48 52 C48 84 26 102 0 102 C-26 102 -48 84 -48 52 C-48 26 -28 12 -36 -4 C-46 -28 -32 -52 0 -52 Z" fill="#D98A36" stroke="#F5B700" stroke-width="2.5"/>
+    <circle cx="0" cy="8" r="18" fill="#180A04" stroke="#15803D" stroke-width="3"/>
+  </g>
+
+  <!-- Heart & Peace Motif Center -->
+  <path d="M600 285 C585 260 548 262 548 294 C548 326 600 356 600 356 C600 356 652 326 652 294 C652 262 615 260 600 285 Z" fill="#C82829" stroke="#F5B700" stroke-width="3"/>
+
+  <rect x="0" y="663" width="1200" height="12" fill="url(#rastaBar)"/>
+</svg>

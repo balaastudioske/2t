@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="Kigali Thousand Hills and Bugesera Rastafari Garden Vista">
+  <defs>
+    <linearGradient id="sunset" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1E0E0A"/>
+      <stop offset="35%" stop-color="#991B1B"/>
+      <stop offset="68%" stop-color="#E59A1A"/>
+      <stop offset="100%" stop-color="#FDE047"/>
+    </linearGradient>
+    <linearGradient id="rastaBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#C82829"/>
+      <stop offset="33.3%" stop-color="#C82829"/>
+      <stop offset="33.3%" stop-color="#F5B700"/>
+      <stop offset="66.6%" stop-color="#F5B700"/>
+      <stop offset="66.6%" stop-color="#15803D"/>
+      <stop offset="100%" stop-color="#15803D"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#sunset)"/>
+  <!-- Golden Sun -->
+  <circle cx="880" cy="245" r="105" fill="#FEF08A" opacity="0.92"/>
+  <circle cx="880" cy="245" r="155" fill="#F5B700" opacity="0.25"/>
+
+  <!-- Layered Thousand Hills of Rwanda -->
+  <path d="M0 370 Q180 280 390 340 T820 315 T1200 355 L1200 675 L0 675 Z" fill="#166534" opacity="0.72"/>
+  <path d="M0 445 Q240 350 510 425 T980 385 T1200 430 L1200 675 L0 675 Z" fill="#14532D"/>
+  <path d="M0 535 Q300 450 640 520 T1200 485 L1200 675 L0 675 Z" fill="#0A2817"/>
+
+  <!-- Acacia Tree Silhouette (East Africa) -->
+  <g transform="translate(230, 465)" fill="#06160D">
+    <path d="M-8 60 L-4 -55 L6 -55 L10 60 Z"/>
+    <path d="M-4 -40 L-68 -78 L-58 -85 L0 -52 L65 -84 L74 -75 L4 -38 Z"/>
+    <ellipse cx="0" cy="-86" rx="115" ry="22"/>
+    <ellipse cx="-55" cy="-76" rx="68" ry="15"/>
+    <ellipse cx="58" cy="-76" rx="70" ry="15"/>
+  </g>
+
+  <!-- Subtle Kigali Warm City Lights on Mid-Hill -->
+  <g fill="#FDE047" opacity="0.8">
+    <circle cx="660" cy="452" r="3"/><circle cx="678" cy="448" r="2.5"/><circle cx="694" cy="456" r="3"/>
+    <circle cx="715" cy="444" r="3.5"/><circle cx="734" cy="450" r="2.5"/><circle cx="755" cy="442" r="3"/>
+    <circle cx="780" cy="455" r="2.5"/><circle cx="805" cy="446" r="3"/>
+  </g>
+
+  <rect x="0" y="663" width="1200" height="12" fill="url(#rastaBar)"/>
+</svg>

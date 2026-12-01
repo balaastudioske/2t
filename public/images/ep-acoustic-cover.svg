@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="2T Reggae Man Acoustic EP Album Cover Art">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0A2E1A"/>
+      <stop offset="50%" stop-color="#09140E"/>
+      <stop offset="100%" stop-color="#2B1208"/>
+    </linearGradient>
+    <linearGradient id="rasta" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#C82829"/>
+      <stop offset="33.3%" stop-color="#C82829"/>
+      <stop offset="33.3%" stop-color="#F5B700"/>
+      <stop offset="66.6%" stop-color="#F5B700"/>
+      <stop offset="66.6%" stop-color="#15803D"/>
+      <stop offset="100%" stop-color="#15803D"/>
+    </linearGradient>
+    <radialGradient id="vinylSheen" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#333333"/>
+      <stop offset="45%" stop-color="#111111"/>
+      <stop offset="100%" stop-color="#050505"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <!-- Diagonal Rasta Accent Stripes -->
+  <polygon points="0,0 240,0 0,240" fill="#C82829" opacity="0.88"/>
+  <polygon points="240,0 320,0 0,320 0,240" fill="#F5B700" opacity="0.92"/>
+  <polygon points="320,0 400,0 0,400 0,320" fill="#15803D" opacity="0.9"/>
+
+  <!-- Vinyl Record -->
+  <g transform="translate(430, 415)">
+    <circle r="285" fill="url(#vinylSheen)" stroke="#F5B700" stroke-opacity="0.3" stroke-width="3"/>
+    <circle r="250" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1.5"/>
+    <circle r="215" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1.5"/>
+    <circle r="180" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1.5"/>
+    <circle r="145" fill="none" stroke="#F5B700" stroke-opacity="0.2" stroke-width="2"/>
+    <!-- Rasta Center Label -->
+    <circle r="108" fill="#15803D"/>
+    <path d="M-108 0 A108 108 0 0 1 108 0 Z" fill="#C82829"/>
+    <rect x="-108" y="-26" width="216" height="52" fill="#F5B700"/>
+    <circle r="108" fill="none" stroke="#09140E" stroke-width="6"/>
+    <!-- Acoustic Guitar Crest -->
+    <circle r="16" fill="#09140E"/>
+    <circle r="6" fill="#FAF8F5"/>
+  </g>
+
+  <!-- Soundwave Equalizer Bars -->
+  <g transform="translate(80, 650)" fill="url(#rasta)" opacity="0.9">
+    <rect x="0" y="30" width="16" height="50" rx="8"/>
+    <rect x="28" y="10" width="16" height="70" rx="8"/>
+    <rect x="56" y="38" width="16" height="42" rx="8"/>
+    <rect x="84" y="0" width="16" height="80" rx="8"/>
+    <rect x="112" y="22" width="16" height="58" rx="8"/>
+    <rect x="140" y="42" width="16" height="38" rx="8"/>
+  </g>
+  <rect x="0" y="786" width="800" height="14" fill="url(#rasta)"/>
+</svg>

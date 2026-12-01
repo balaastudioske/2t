@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="Zanzibar Stone Town and Indian Ocean Dhow Coastal Reggae Circuit">
+  <defs>
+    <linearGradient id="coastSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0B2219"/>
+      <stop offset="50%" stop-color="#B45309"/>
+      <stop offset="100%" stop-color="#F5B700"/>
+    </linearGradient>
+    <linearGradient id="ocean" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0F766E"/>
+      <stop offset="50%" stop-color="#115E59"/>
+      <stop offset="100%" stop-color="#062825"/>
+    </linearGradient>
+    <linearGradient id="rastaBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#C82829"/>
+      <stop offset="33.3%" stop-color="#C82829"/>
+      <stop offset="33.3%" stop-color="#F5B700"/>
+      <stop offset="66.6%" stop-color="#F5B700"/>
+      <stop offset="66.6%" stop-color="#15803D"/>
+      <stop offset="100%" stop-color="#15803D"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="415" fill="url(#coastSky)"/>
+  <circle cx="600" cy="340" r="115" fill="#FEF08A" opacity="0.9"/>
+  <rect y="405" width="1200" height="270" fill="url(#ocean)"/>
+
+  <!-- Golden Sun Reflection on Indian Ocean -->
+  <g fill="#FDE047" opacity="0.45">
+    <rect x="520" y="425" width="160" height="8" rx="4"/>
+    <rect x="545" y="450" width="110" height="7" rx="3.5"/>
+    <rect x="560" y="476" width="80" height="6" rx="3"/>
+    <rect x="572" y="502" width="56" height="5" rx="2.5"/>
+  </g>
+
+  <!-- Traditional Swahili Dhow Sailboat -->
+  <g transform="translate(760, 420)">
+    <path d="M-90 12 L90 12 L65 38 L-65 38 Z" fill="#1C1917"/>
+    <line x1="0" y1="12" x2="5" y2="-165" stroke="#1C1917" stroke-width="6"/>
+    <path d="M4 -160 Q75 -75 82 5 L-18 5 Z" fill="#FAF8F5" opacity="0.95"/>
+    <path d="M4 -160 L25 -135 L-5 -135 Z" fill="#C82829"/>
+  </g>
+
+  <!-- Palm Trees Left -->
+  <g fill="#081C15">
+    <path d="M90 675 Q125 500 175 310 L195 315 Q150 500 125 675 Z"/>
+    <path d="M185 312 Q105 265 30 305 Q110 295 185 318 Z"/>
+    <path d="M185 312 Q125 225 75 215 Q135 255 185 312 Z"/>
+    <path d="M185 312 Q245 235 320 260 Q245 275 185 315 Z"/>
+    <path d="M185 312 Q265 295 335 345 Q255 320 185 316 Z"/>
+  </g>
+
+  <rect x="0" y="663" width="1200" height="12" fill="url(#rastaBar)"/>
+</svg>

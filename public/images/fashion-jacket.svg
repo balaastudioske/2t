@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Rasta Roots Tri-Stripe Bomber Jacket Product Illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B331E"/>
+      <stop offset="100%" stop-color="#08120C"/>
+    </linearGradient>
+    <linearGradient id="rasta" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#C82829"/>
+      <stop offset="33.3%" stop-color="#C82829"/>
+      <stop offset="33.3%" stop-color="#F5B700"/>
+      <stop offset="66.6%" stop-color="#F5B700"/>
+      <stop offset="66.6%" stop-color="#15803D"/>
+      <stop offset="100%" stop-color="#15803D"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <g transform="translate(400, 310)">
+    <!-- Bomber Sleeves -->
+    <path d="M-115 -160 L-225 -65 L-195 145 L-130 135 L-145 -20 Z" fill="#14532D" stroke="#081C11" stroke-width="4"/>
+    <path d="M115 -160 L225 -65 L195 145 L130 135 L145 -20 Z" fill="#14532D" stroke="#081C11" stroke-width="4"/>
+    <!-- Bomber Torso -->
+    <path d="M-118 -168 L-48 -195 L48 -195 L118 -168 L135 165 L-135 165 Z" fill="#0F3D22" stroke="#F5B700" stroke-opacity="0.35" stroke-width="3"/>
+    <!-- Rasta Ribbed Collar & Hem -->
+    <path d="M-54 -195 Q0 -160 54 -195" fill="none" stroke="url(#rasta)" stroke-width="14" stroke-linecap="round"/>
+    <rect x="-135" y="142" width="270" height="22" rx="4" fill="url(#rasta)"/>
+    <!-- Rasta Cuffs -->
+    <rect x="-195" y="128" width="66" height="18" rx="4" fill="url(#rasta)" transform="rotate(-8 -162 137)"/>
+    <rect x="129" y="128" width="66" height="18" rx="4" fill="url(#rasta)" transform="rotate(8 162 137)"/>
+    <!-- Gold Zipper -->
+    <line x1="0" y1="-175" x2="0" y2="142" stroke="#F5B700" stroke-width="5"/>
+    <!-- Chest Crest -->
+    <circle cx="62" cy="-78" r="24" fill="#08150E" stroke="#F5B700" stroke-width="2.5"/>
+    <text x="62" y="-71" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="18" fill="#F5B700">2T</text>
+  </g>
+  <rect y="590" width="800" height="10" fill="url(#rasta)"/>
+</svg>
