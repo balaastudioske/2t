@@ -104,8 +104,10 @@
   </main>
 
   <script>
-    const TOKEN_KEY = '2t_admin_token_v1';
-    let token = sessionStorage.getItem(TOKEN_KEY) || '';
+    const STORAGE_KEY = '2t_reggae_submissions_v1';
+    const SESSION_KEY = '2t_admin_unlocked_v1';
+    const LOCAL_PIN = '2T2026';
+    let isUnlocked = sessionStorage.getItem(SESSION_KEY) === '1';
     let activeTab = 'bookings';
     let submissionsData = null;
 
@@ -113,31 +115,44 @@
       return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
-    async function handleLogin(e) {
+    function readStore() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return {
+          bookings: parsed.bookings || [],
+          healthCallbacks: parsed.healthCallbacks || [],
+          orders: parsed.orders || [],
+          tourismInquiries: parsed.tourismInquiries || [],
+          donations: parsed.donations || []
+        };
+      } catch {
+        return { bookings: [], healthCallbacks: [], orders: [], tourismInquiries: [], donations: [] };
+      }
+    }
+
+    function writeStore(data) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function handleLogin(e) {
       e.preventDefault();
       const pin = document.getElementById('admin-pin').value;
       const errEl = document.getElementById('login-error');
       errEl.classList.add('hidden');
-      try {
-        const res = await fetch('/api/admin/login', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ pin })
-        });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error || 'Login failed');
-        token = data.token;
-        sessionStorage.setItem(TOKEN_KEY, token);
-        showDashboard();
-      } catch (err) {
-        errEl.textContent = err.message;
+      if (pin !== LOCAL_PIN) {
+        errEl.textContent = 'Invalid management PIN.';
         errEl.classList.remove('hidden');
+        return;
       }
+      isUnlocked = true;
+      sessionStorage.setItem(SESSION_KEY, '1');
+      showDashboard();
     }
 
     function logout() {
-      token = '';
-      sessionStorage.removeItem(TOKEN_KEY);
+      isUnlocked = false;
+      sessionStorage.removeItem(SESSION_KEY);
       document.getElementById('dashboard-view').classList.add('hidden');
       document.getElementById('logout-btn').classList.add('hidden');
       document.getElementById('login-view').classList.remove('hidden');
@@ -150,12 +165,20 @@
       loadSubmissions();
     }
 
-    async function loadSubmissions() {
-      const res = await fetch('/api/admin/submissions', {
-        headers: { Authorization: `Bearer ${token}` }
-      });
-      if (res.status === 401) return logout();
-      submissionsData = await res.json();
+    function loadSubmissions() {
+      const db = readStore();
+      submissionsData = {
+        summary: {
+          bookings: db.bookings.length,
+          healthCallbacks: db.healthCallbacks.length,
+          orders: db.orders.length,
+          tourismInquiries: db.tourismInquiries.length,
+          donations: db.donations.length,
+          totalRevenueUSD: db.orders.reduce((s, o) => s + (Number(o.totalUSD) || 0), 0),
+          totalSupportUSD: db.donations.reduce((s, d) => s + (Number(d.amountUSD) || 0), 0)
+        },
+        data: db
+      };
       renderKpis();
       renderRecords();
     }
@@ -198,7 +221,7 @@
         container.innerHTML = `
           <div class="bg-white rounded-2xl p-12 border border-stone-200 text-center text-stone-500">
             <i class="fa-regular fa-folder-open text-3xl text-stone-300 mb-2"></i>
-            <p class="text-sm font-medium">No submissions recorded in this category yet.</p>
+            <p class="text-sm font-medium">No submissions recorded in this browser yet.</p>
           </div>
         `;
         return;
@@ -247,31 +270,39 @@
       }).join('');
     }
 
-    async function updateStatus(type, id, status) {
-      await fetch(`/api/admin/submissions/${type}/${id}`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-        body: JSON.stringify({ status })
-      });
-      loadSubmissions();
+    function updateStatus(type, id, status) {
+      const db = readStore();
+      const item = (db[type] || []).find(r => r.id === id);
+      if (item) {
+        item.status = status;
+        writeStore(db);
+        loadSubmissions();
+      }
     }
 
-    async function deleteRecord(type, id) {
+    function deleteRecord(type, id) {
       if (!confirm(`Delete record ${id}?`)) return;
-      await fetch(`/api/admin/submissions/${type}/${id}`, {
-        method: 'DELETE',
-        headers: { Authorization: `Bearer ${token}` }
-      });
+      const db = readStore();
+      db[type] = (db[type] || []).filter(r => r.id !== id);
+      writeStore(db);
       loadSubmissions();
     }
 
-    async function exportCurrent(format) {
-      const res = await fetch(`/api/admin/export?format=${encodeURIComponent(format)}&type=${encodeURIComponent(activeTab)}`, {
-        headers: { Authorization: `Bearer ${token}` }
-      });
-      if (res.status === 401) return logout();
-      if (!res.ok) return;
-      const blob = await res.blob();
+    function exportCurrent(format) {
+      const list = (submissionsData && submissionsData.data[activeTab]) || [];
+      let content = '';
+      let mime = 'application/json;charset=utf-8';
+      if (format === 'csv') {
+        mime = 'text/csv;charset=utf-8';
+        if (list.length) {
+          const headers = Array.from(new Set(list.flatMap(r => Object.keys(r))));
+          const escCsv = v => `"${String(typeof v === 'object' && v !== null ? JSON.stringify(v) : (v ?? '')).replace(/"/g, '""')}"`;
+          content = [headers.join(','), ...list.map(r => headers.map(h => escCsv(r[h])).join(','))].join('\r\n');
+        }
+      } else {
+        content = JSON.stringify(list, null, 2);
+      }
+      const blob = new Blob([content], { type: mime });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -282,7 +313,7 @@
       URL.revokeObjectURL(url);
     }
 
-    if (token) showDashboard();
+    if (isUnlocked) showDashboard();
   </script>
 </body>
 </html>

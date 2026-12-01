@@ -30,7 +30,7 @@ if %errorlevel%==0 (
   echo.
   echo Opening your default browser in 2 seconds...
   start /b cmd /c "timeout /t 2 /nobreak >nul && start http://%HOST%:%PORT%"
-  node server.js
+  node scripts/local-server.js
   if errorlevel 1 (
     echo.
     echo [ERROR] Server exited unexpectedly. Check if port %PORT% is already in use.

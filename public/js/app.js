@@ -9,8 +9,10 @@
   const STORAGE_KEYS = {
     CART: '2t_reggae_cart_v1',
     CURRENCY: '2t_reggae_currency_v1',
-    LANGUAGE: '2t_reggae_lang_v1'
+    LANGUAGE: '2t_reggae_lang_v1',
+    SUBMISSIONS: '2t_reggae_submissions_v1'
   };
+  const WHATSAPP_NUMBER = '250788519849';
 
   const VALID_VIEWS = new Set(['home', 'bio', 'music', 'health', 'fashion', 'tourism', 'support']);
 
@@ -131,6 +133,24 @@
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#39;');
+  }
+
+  function generateRef(prefix) {
+    const rand = Math.floor(100000 + Math.random() * 900000);
+    return `${prefix}-${rand.toString(16).toUpperCase().slice(0, 6)}`;
+  }
+
+  function saveSubmission(collection, record) {
+    const store = loadJsonStorage(STORAGE_KEYS.SUBMISSIONS, {
+      bookings: [],
+      healthCallbacks: [],
+      orders: [],
+      tourismInquiries: [],
+      donations: []
+    });
+    if (!Array.isArray(store[collection])) store[collection] = [];
+    store[collection].unshift(record);
+    saveStorage(STORAGE_KEYS.SUBMISSIONS, store);
   }
 
   async function apiRequest(url, options = {}) {
@@ -496,11 +516,11 @@
     });
   }
 
-  async function handleMusicBooking(e) {
+  function handleMusicBooking(e) {
     e.preventDefault();
     const form = e.target;
-    const submitBtn = form.querySelector('button[type="submit"]');
     const payload = {
+      id: generateRef('BK'),
       tier: document.getElementById('booking-tier-input').value,
       name: document.getElementById('booking-name').value.trim(),
       contact: document.getElementById('booking-contact').value.trim(),
@@ -508,57 +528,62 @@
       eventDate: document.getElementById('booking-date').value,
       audienceSize: document.getElementById('booking-audience').value,
       soundSystem: document.getElementById('booking-sound').value,
-      budgetRange: document.getElementById('booking-budget').value
+      budgetRange: document.getElementById('booking-budget').value,
+      status: 'new',
+      createdAt: new Date().toISOString()
     };
 
-    setButtonLoading(submitBtn, true, 'Sending Booking...');
-    try {
-      const res = await apiRequest('/api/bookings', { method: 'POST', body: JSON.stringify(payload) });
-      const summaryEl = document.getElementById('music-booking-summary');
-      const waLink = document.getElementById('music-booking-wa');
-      summaryEl.innerHTML = `Reference <strong>${escapeHtml(res.reference)}</strong> logged for <strong>${escapeHtml(payload.tier)}</strong> (${escapeHtml(payload.location)}, ${escapeHtml(payload.eventDate)}). 2T Reggae Man’s booking desk will reply within 24 hours with availability and regional travel-rider details.`;
-      if (waLink && res.whatsappUrl) {
-        waLink.href = res.whatsappUrl;
-        waLink.classList.remove('hidden');
-      }
-      document.getElementById('music-booking-success').classList.remove('hidden');
-      form.reset();
-      showToast(`Booking ${res.reference} saved!`);
-    } catch (err) {
-      showToast(err.message, true);
-    } finally {
-      setButtonLoading(submitBtn, false);
+    if (!payload.name || !payload.contact || !payload.location || !payload.eventDate) {
+      showToast('Please complete all required booking fields.', true);
+      return;
     }
+
+    saveSubmission('bookings', payload);
+    const waText = encodeURIComponent(
+      `Hello 2T Reggae Man! Booking Ref ${payload.id}: ${payload.tier} in ${payload.location} on ${payload.eventDate} from ${payload.name}.`
+    );
+    const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${waText}`;
+
+    const summaryEl = document.getElementById('music-booking-summary');
+    const waLink = document.getElementById('music-booking-wa');
+    summaryEl.innerHTML = `Reference <strong>${escapeHtml(payload.id)}</strong> logged for <strong>${escapeHtml(payload.tier)}</strong> (${escapeHtml(payload.location)}, ${escapeHtml(payload.eventDate)}). Click below to fast-track on WhatsApp or email <strong>booking@2treggaeman.com</strong>.`;
+    if (waLink) {
+      waLink.href = waUrl;
+      waLink.classList.remove('hidden');
+    }
+    document.getElementById('music-booking-success').classList.remove('hidden');
+    form.reset();
+    showToast(`Booking ${payload.id} ready!`);
   }
 
   // -------------------------------------------------------------------------
-  // 8. HEALTH CALLBACK FORM (PRIVACY-FIRST, API-BACKED)
+  // 8. HEALTH CALLBACK FORM (PRIVACY-FIRST)
   // -------------------------------------------------------------------------
-  async function handleHealthCallback(e) {
+  function handleHealthCallback(e) {
     e.preventDefault();
     const form = e.target;
-    const submitBtn = form.querySelector('button[type="submit"]');
     const payload = {
+      id: generateRef('HC'),
       fullName: document.getElementById('health-name').value.trim(),
       phone: document.getElementById('health-phone').value.trim(),
       location: document.getElementById('health-location').value,
       category: document.getElementById('health-category').value,
       callbackWindow: document.getElementById('health-window').value,
-      consentConfirmed: document.getElementById('health-consent').checked
+      consentConfirmed: document.getElementById('health-consent').checked,
+      status: 'new',
+      createdAt: new Date().toISOString()
     };
 
-    setButtonLoading(submitBtn, true, 'Logging Callback...');
-    try {
-      const res = await apiRequest('/api/health-callbacks', { method: 'POST', body: JSON.stringify(payload) });
-      document.getElementById('health-callback-ref').textContent = res.reference;
-      document.getElementById('health-callback-success').classList.remove('hidden');
-      form.reset();
-      showToast(`Callback ${res.reference} logged securely`);
-    } catch (err) {
-      showToast(err.message, true);
-    } finally {
-      setButtonLoading(submitBtn, false);
+    if (!payload.fullName || !payload.phone || !payload.consentConfirmed) {
+      showToast('All callback fields and consent confirmation are required.', true);
+      return;
     }
+
+    saveSubmission('healthCallbacks', payload);
+    document.getElementById('health-callback-ref').textContent = payload.id;
+    document.getElementById('health-callback-success').classList.remove('hidden');
+    form.reset();
+    showToast(`Callback ${payload.id} logged securely`);
   }
 
   // -------------------------------------------------------------------------
@@ -722,41 +747,63 @@
     document.getElementById('checkout-modal').classList.remove('hidden');
   }
 
-  async function submitCheckoutOrder(e) {
+  function submitCheckoutOrder(e) {
     e.preventDefault();
     const form = e.target;
-    const submitBtn = form.querySelector('button[type="submit"]');
-    const payload = {
-      customerName: document.getElementById('checkout-name').value.trim(),
-      customerContact: document.getElementById('checkout-contact').value.trim(),
-      deliveryAddress: document.getElementById('checkout-address').value.trim(),
-      shippingZone: document.getElementById('shipping-zone').value,
-      gateway: document.getElementById('checkout-gateway').value,
+    const customerName = document.getElementById('checkout-name').value.trim();
+    const customerContact = document.getElementById('checkout-contact').value.trim();
+    const deliveryAddress = document.getElementById('checkout-address').value.trim();
+    const zoneSelect = document.getElementById('shipping-zone');
+    const shippingZoneLabel = zoneSelect.options[zoneSelect.selectedIndex]?.text || 'Kigali';
+    const gateway = document.getElementById('checkout-gateway').value;
+
+    if (!customerName || !customerContact || !deliveryAddress || state.cart.length === 0) {
+      showToast('Please complete all delivery fields.', true);
+      return;
+    }
+
+    const subtotalUSD = state.cart.reduce((sum, i) => sum + (i.priceUSD * i.qty), 0);
+    const shippingFeeUSD = getShippingFeeUSD();
+    const totalUSD = subtotalUSD + shippingFeeUSD;
+    const displayTotal = formatPrice(totalUSD);
+    const refId = generateRef('ORD');
+
+    const record = {
+      id: refId,
+      customerName,
+      customerContact,
+      deliveryAddress,
+      shippingZone: shippingZoneLabel,
+      gateway,
       currency: state.currency,
-      items: state.cart.map(i => ({ id: i.id, size: i.size, qty: i.qty }))
+      items: state.cart.map(i => ({ id: i.id, name: i.name, size: i.size, qty: i.qty, priceUSD: i.priceUSD })),
+      subtotalUSD,
+      shippingFeeUSD,
+      totalUSD,
+      displayTotal,
+      status: 'new',
+      createdAt: new Date().toISOString()
     };
 
-    setButtonLoading(submitBtn, true, 'Placing Order...');
-    try {
-      const res = await apiRequest('/api/orders', { method: 'POST', body: JSON.stringify(payload) });
-      state.cart = [];
-      saveStorage(STORAGE_KEYS.CART, state.cart);
-      renderCart();
+    saveSubmission('orders', record);
+    const itemSummary = record.items.map(i => `${i.qty}x ${i.name} (${i.size})`).join(', ');
+    const waText = encodeURIComponent(
+      `Hello 2T Style! Order ${refId} — ${itemSummary}. Total: ${displayTotal} via ${gateway}. Delivery: ${shippingZoneLabel}, ${deliveryAddress}. Name: ${customerName}.`
+    );
 
-      document.getElementById('receipt-order-id').textContent = res.reference;
-      document.getElementById('receipt-order-total').textContent = res.record.displayTotal;
-      document.getElementById('receipt-order-gateway').textContent = res.record.gateway;
-      document.getElementById('receipt-wa-btn').href = res.whatsappUrl;
+    state.cart = [];
+    saveStorage(STORAGE_KEYS.CART, state.cart);
+    renderCart();
 
-      document.getElementById('checkout-form-view').classList.add('hidden');
-      document.getElementById('checkout-receipt-view').classList.remove('hidden');
-      form.reset();
-      showToast(`Order ${res.reference} confirmed!`);
-    } catch (err) {
-      showToast(err.message, true);
-    } finally {
-      setButtonLoading(submitBtn, false);
-    }
+    document.getElementById('receipt-order-id').textContent = refId;
+    document.getElementById('receipt-order-total').textContent = displayTotal;
+    document.getElementById('receipt-order-gateway').textContent = gateway;
+    document.getElementById('receipt-wa-btn').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${waText}`;
+
+    document.getElementById('checkout-form-view').classList.add('hidden');
+    document.getElementById('checkout-receipt-view').classList.remove('hidden');
+    form.reset();
+    showToast(`Order ${refId} confirmed!`);
   }
 
   // -------------------------------------------------------------------------
@@ -803,33 +850,37 @@
     document.getElementById('tourism-modal').classList.remove('hidden');
   }
 
-  async function handleTourismInquiry(e) {
+  function handleTourismInquiry(e) {
     e.preventDefault();
     const form = e.target;
-    const submitBtn = form.querySelector('button[type="submit"]');
     const payload = {
+      id: generateRef('TR'),
       experienceTitle: state.activeTourismTitle,
       name: document.getElementById('tourism-name').value.trim(),
       contact: document.getElementById('tourism-contact').value.trim(),
       preferredDate: document.getElementById('tourism-date').value,
       travelers: Number(document.getElementById('tourism-travelers').value) || 2,
-      notes: document.getElementById('tourism-notes').value.trim()
+      customerNotes: document.getElementById('tourism-notes').value.trim(),
+      status: 'new',
+      createdAt: new Date().toISOString()
     };
 
-    setButtonLoading(submitBtn, true, 'Sending Inquiry...');
-    try {
-      const res = await apiRequest('/api/tourism-inquiries', { method: 'POST', body: JSON.stringify(payload) });
-      document.getElementById('tourism-ref-code').textContent = res.reference;
-      document.getElementById('tourism-wa-btn').href = res.whatsappUrl;
-      document.getElementById('tourism-form-view').classList.add('hidden');
-      document.getElementById('tourism-success-view').classList.remove('hidden');
-      form.reset();
-      showToast(`Tourism inquiry ${res.reference} sent!`);
-    } catch (err) {
-      showToast(err.message, true);
-    } finally {
-      setButtonLoading(submitBtn, false);
+    if (!payload.name || !payload.contact || !payload.preferredDate) {
+      showToast('Please complete all required inquiry fields.', true);
+      return;
     }
+
+    saveSubmission('tourismInquiries', payload);
+    const waText = encodeURIComponent(
+      `Hello 2T! Tourism Inquiry ${payload.id}: "${payload.experienceTitle}" for ${payload.travelers} traveler(s) around ${payload.preferredDate}. Name: ${payload.name}.`
+    );
+
+    document.getElementById('tourism-ref-code').textContent = payload.id;
+    document.getElementById('tourism-wa-btn').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${waText}`;
+    document.getElementById('tourism-form-view').classList.add('hidden');
+    document.getElementById('tourism-success-view').classList.remove('hidden');
+    form.reset();
+    showToast(`Tourism inquiry ${payload.id} sent!`);
   }
 
   // -------------------------------------------------------------------------
@@ -887,31 +938,31 @@
     if (methodEl) methodEl.textContent = state.selectedDonationMethod;
   }
 
-  async function handleDonationSubmit(e) {
+  function handleDonationSubmit(e) {
     e.preventDefault();
     const form = e.target;
-    const submitBtn = form.querySelector('button[type="submit"]');
-    const payload = {
-      donorName: document.getElementById('donor-name').value.trim() || 'Friend',
-      donorContact: document.getElementById('donor-contact').value.trim(),
+    const donorName = document.getElementById('donor-name').value.trim() || 'Friend';
+    const donorContact = document.getElementById('donor-contact').value.trim();
+    const displayAmount = formatPrice(state.selectedDonationUSD);
+    const refId = generateRef('SUP');
+
+    saveSubmission('donations', {
+      id: refId,
+      donorName,
+      donorContact,
       amountUSD: state.selectedDonationUSD,
       currency: state.currency,
-      paymentMethod: state.selectedDonationMethod
-    };
+      displayAmount,
+      paymentMethod: state.selectedDonationMethod,
+      status: 'new',
+      createdAt: new Date().toISOString()
+    });
 
-    setButtonLoading(submitBtn, true, 'Recording Pledge...');
-    try {
-      const res = await apiRequest('/api/donations', { method: 'POST', body: JSON.stringify(payload) });
-      document.getElementById('donation-success-msg').innerHTML =
-        `Thank you, <strong>${escapeHtml(payload.donorName)}</strong>! Pledge Reference <strong>${escapeHtml(res.reference)}</strong> for <strong>${escapeHtml(res.record.displayAmount)}</strong> via ${escapeHtml(payload.paymentMethod)} has been logged. One Love across East Africa.`;
-      document.getElementById('donation-success').classList.remove('hidden');
-      form.reset();
-      showToast(`Thank you for your ${res.record.displayAmount} support!`);
-    } catch (err) {
-      showToast(err.message, true);
-    } finally {
-      setButtonLoading(submitBtn, false);
-    }
+    document.getElementById('donation-success-msg').innerHTML =
+      `Thank you, <strong>${escapeHtml(donorName)}</strong>! Pledge Reference <strong>${escapeHtml(refId)}</strong> for <strong>${escapeHtml(displayAmount)}</strong> via ${escapeHtml(state.selectedDonationMethod)} has been logged. One Love across East Africa.`;
+    document.getElementById('donation-success').classList.remove('hidden');
+    form.reset();
+    showToast(`Thank you for your ${displayAmount} support!`);
   }
 
   // -------------------------------------------------------------------------
@@ -1068,12 +1119,12 @@
   async function init() {
     setupOverlayAccessibility();
 
-    // Load live catalog from server
+    // Load static catalog JSON
     try {
-      const catalog = await apiRequest('/api/catalog');
+      const catalog = await apiRequest('/data/catalog.json');
       state.catalog = catalog;
     } catch {
-      showToast('Running in offline catalog mode', true);
+      showToast('Could not load catalog data', true);
     }
 
     // Set min dates on date inputs to today

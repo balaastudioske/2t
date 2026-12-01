@@ -2,15 +2,9 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "outputDirectory": "public",
-  "functions": {
-    "api/index.js": {
-      "includeFiles": "data/catalog.json"
-    }
-  },
+  "cleanUrls": true,
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api/index.js" },
     { "source": "/admin", "destination": "/admin.html" },
-    { "source": "/admin/", "destination": "/admin.html" },
     { "source": "/(home|bio|music|health|fashion|tourism|support)", "destination": "/index.html" }
   ],
   "headers": [

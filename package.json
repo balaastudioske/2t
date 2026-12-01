@@ -2,13 +2,9 @@
   "name": "2t-reggae-man-official-website",
   "version": "1.0.0",
   "description": "Official East Africa web platform for 2T Reggae Man (Felicien Ntakirutimana) — Music, Clinical Home Nursing, Fashion Storefront, Cultural Tourism & Community Outreach.",
-  "main": "server.js",
   "scripts": {
-    "start": "node server.js",
+    "start": "node scripts/local-server.js",
     "test": "node --test tests/api.test.js"
-  },
-  "engines": {
-    "node": ">=18.0.0"
   },
   "keywords": [
     "2t-reggae-man",
