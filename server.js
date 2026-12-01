@@ -796,4 +796,14 @@ if (require.main === module) {
   process.on('SIGTERM', shutdown);
 }
 
-module.exports = { createAppServer, createRequestHandler };
+let cachedDefaultHandler = null;
+function rootHandler(req, res) {
+  if (!cachedDefaultHandler) {
+    cachedDefaultHandler = createRequestHandler();
+  }
+  return cachedDefaultHandler(req, res);
+}
+rootHandler.createAppServer = createAppServer;
+rootHandler.createRequestHandler = createRequestHandler;
+
+module.exports = rootHandler;
