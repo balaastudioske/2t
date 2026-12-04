@@ -54,31 +54,31 @@
       taglineShort: 'Healing Body, Soul & Journey',
       navHome: 'Home', navBio: 'Bio', navMusic: 'Music', navHealth: 'Health',
       navFashion: 'Fashion', navTourism: 'Tourism', navSupport: 'Support',
-      heroBadge: 'East Africa — Kenya • Rwanda • Uganda • Tanzania/Zanzibar',
+      heroBadge: 'East Africa — Rwanda • Kenya • Uganda • Tanzania/Zanzibar • Burundi • Congo (DRC)',
       heroHeadline: 'Healing Body, Soul, and Journey.',
-      heroSub: 'Artist. Nurse. Host. Entrepreneur. Bridging roots reggae music, compassionate clinical nursing, authentic East African cultural tourism, and curated urban fashion across Kenya, Rwanda, Uganda, and Tanzania/Zanzibar.',
+      heroSub: 'Roots Reggae Artist. Registered Nurse. Cultural Host. Entrepreneur. Bridging conscious reggae music, compassionate nursing care, authentic East African tourism, and 2T Reggae Man fashion across Rwanda, Kenya, Uganda, Tanzania/Zanzibar, Burundi, and Congo (DRC).',
       ctaMusic: 'Explore Music', ctaBook: 'Book Services',
       hubTitle: 'What Brings You Here Today?',
-      hubSub: 'Choose your pathway below to explore 2T Reggae Man’s music, clinical nursing care, curated fashion, East African tours, or community outreach.'
+      hubSub: 'Choose your pathway below to explore 2T Reggae Man’s music, Registered Nurse care, curated fashion, East African tours, or community outreach.'
     },
     SW: {
       taglineShort: 'Kuponya Mwili, Roho na Safari',
       navHome: 'Nyumbani', navBio: 'Wasifu', navMusic: 'Muziki', navHealth: 'Afya',
       navFashion: 'Mitindo', navTourism: 'Utalii', navSupport: 'Unga Mkono',
-      heroBadge: 'Afrika Mashariki — Kenya • Rwanda • Uganda • Tanzania/Zanzibar',
+      heroBadge: 'Afrika Mashariki — Rwanda • Kenya • Uganda • Tanzania/Zanzibar • Burundi • Kongo (DRC)',
       heroHeadline: 'Kuponya Mwili, Roho, na Safari.',
-      heroSub: 'Msanii. Muuguzi. Mwenyeji. Mjasiriamali. Kuunganisha muziki wa reggae, huduma za uuguzi nyumbani, utalii wa kitamaduni Afrika Mashariki, na mitindo ya mavazi na viatu.',
+      heroSub: 'Msanii wa Reggae. Muuguzi Aliyesajiliwa. Mwenyeji wa Utalii. Mjasiriamali. Kuunganisha muziki wa reggae, huduma za uuguzi nyumbani, utalii wa kitamaduni, na mitindo ya 2T Reggae Man.',
       ctaMusic: 'Sikiliza Muziki', ctaBook: 'Weka Nafasi',
       hubTitle: 'Ni Nini Kinakuleta Hapa Leo?',
-      hubSub: 'Chagua huduma hapa chini ili kugundua muziki wa 2T Reggae Man, huduma za uuguzi, mitindo ya mavazi, ziara za Afrika Mashariki, au michango ya kijamii.'
+      hubSub: 'Chagua huduma hapa chini ili kugundua muziki wa 2T Reggae Man, huduma za Muuguzi Aliyesajiliwa, mitindo ya mavazi, ziara za Afrika Mashariki, au michango ya kijamii.'
     },
     RW: {
       taglineShort: 'Gukiza Umubiri, Roho n’Urugendo',
       navHome: 'Ahabanza', navBio: 'Amateka', navMusic: 'Umuziki', navHealth: 'Ubuzima',
       navFashion: 'Imyambaro', navTourism: 'Ubukerarugendo', navSupport: 'Gushyigikira',
-      heroBadge: 'Afurika y’Iburasirazuba — Kenya • Rwanda • Uganda • Tanzania/Zanzibar',
+      heroBadge: 'Afurika y’Iburasirazuba — Rwanda • Kenya • Uganda • Tanzania/Zanzibar • Burundi • Kongo (DRC)',
       heroHeadline: 'Gukiza Umubiri, Roho, n’Urugendo.',
-      heroSub: 'Umuhanzi. Umuforomo. Uwakira abashyitsi. Rwiyemezamirimo. Guhuza umuziki wa Reggae, ubuvuzi bw’umuforomo mu rugo, ubukerarugendo n’ubucuruzi bw’imyambaro n’inkweto muri Afurika y’Iburasirazuba.',
+      heroSub: 'Umuhanzi wa Reggae. Umuforomo w’Umwuga. Uwakira abashyitsi. Rwiyemezamirimo. Guhuza umuziki wa Reggae, ubuvuzi bw’umuforomo mu rugo, ubukerarugendo n’ubucuruzi bw’imyambaro ya 2T Reggae Man.',
       ctaMusic: 'Umva Umuziki', ctaBook: 'Saba Serivisi',
       hubTitle: 'Ni Iki Kigushishikaje Uyu Munsi?',
       hubSub: 'Hitamo serivisi wifuza hasi kugira ngo umenye umuziki wa 2T Reggae Man, ubuvuzi mu rugo, imyambaro n’inkweto, ubukerarugendo, cyangwa gushyigikira ibikorwa by’urukundo.'
@@ -87,9 +87,9 @@
       taglineShort: 'Guérir le Corps, l’Âme et le Voyage',
       navHome: 'Accueil', navBio: 'Bio', navMusic: 'Musique', navHealth: 'Santé',
       navFashion: 'Mode', navTourism: 'Tourisme', navSupport: 'Soutenir',
-      heroBadge: 'Afrique de l’Est — Kenya • Rwanda • Ouganda • Tanzanie/Zanzibar',
+      heroBadge: 'Afrique de l’Est — Rwanda • Kenya • Ouganda • Tanzanie/Zanzibar • Burundi • Congo (RDC)',
       heroHeadline: 'Guérir le Corps, l’Âme et le Voyage.',
-      heroSub: 'Artiste. Infirmier. Hôte. Entrepreneur. Alliant reggae roots, soins infirmiers à domicile, tourisme culturel en Afrique de l’Est et mode urbaine au Kenya, Rwanda, Ouganda et Tanzanie/Zanzibar.',
+      heroSub: 'Artiste Reggae Roots. Infirmier Diplômé. Hôte Culturel. Entrepreneur. Alliant reggae roots, soins infirmiers à domicile, tourisme culturel et mode 2T Reggae Man au Rwanda, Kenya, Ouganda, Tanzanie/Zanzibar, Burundi et Congo (RDC).',
       ctaMusic: 'Écouter la Musique', ctaBook: 'Réserver',
       hubTitle: 'Qu’est-ce qui vous amène aujourd’hui ?',
       hubSub: 'Choisissez votre parcours ci-dessous pour découvrir la musique de 2T Reggae Man, les soins infirmiers, la mode urbaine, les circuits en Afrique de l’Est ou les actions communautaires.'
@@ -981,14 +981,62 @@
     if (el) el.classList.add('hidden');
   }
 
+  function scrollToAdvertise() {
+    if (state.activeView !== 'home') {
+      navigateTo('home');
+    }
+    setTimeout(() => {
+      const el = document.getElementById('advertise-here');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 80);
+  }
+
+  function closeMiniYt() {
+    const el = document.getElementById('mini-yt-widget');
+    if (el) el.remove();
+  }
+
+  function setupScrollHeader() {
+    const header = document.getElementById('main-header');
+    if (!header) return;
+    let lastScrollY = window.scrollY || 0;
+    let ticking = false;
+
+    window.addEventListener('scroll', () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(() => {
+        const currentY = window.scrollY || 0;
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuOpen = mobileMenu && !mobileMenu.classList.contains('hidden');
+
+        if (menuOpen || currentY <= 64) {
+          header.classList.remove('header-hidden');
+        } else if (currentY > lastScrollY && currentY > 90) {
+          header.classList.add('header-hidden');
+        } else if (currentY < lastScrollY) {
+          header.classList.remove('header-hidden');
+        }
+        lastScrollY = currentY;
+        ticking = false;
+      });
+    }, { passive: true });
+  }
+
   function downloadEpkText() {
     const shortBio = document.getElementById('epk-short-bio').innerText.trim();
     const longBio = document.getElementById('epk-long-bio').innerText.trim();
     const content = [
-      '2T REGGAE MAN (FELICIEN NTAKIRUTIMANA) — ELECTRONIC PRESS KIT (2026)',
+      '2T REGGAE MAN (PEACE AND LOVE) — ELECTRONIC PRESS KIT (2026)',
       '====================================================================',
+      'Real Name (Bio): Felicien Ntakirutimana',
       'Tagline: Healing Body, Soul, and Journey.',
-      'Region: Kenya • Rwanda • Uganda • Tanzania / Zanzibar',
+      'Mission:',
+      '  - Promote Peace and Love through music & art',
+      '  - Promote human health physically & psychologically',
+      'Region: Rwanda • Kenya • Uganda • Tanzania/Zanzibar • Burundi • Congo (DRC)',
+      'Healthcare Role: Registered Nurse (King Faisal Hospital, The Nairobi Hospital, Bdoors Company, E-Tiba)',
+      'Collaborations: Nazizi (KE), Jahpillar Indaba (KE), Tsunami Band (UG), Warriors From The East, Sine Jahlove',
       '',
       'SHORT BIO (PROMOTERS / RADIO):',
       shortBio,
@@ -1109,6 +1157,8 @@
     openEpkModal,
     openSizeGuideModal,
     closeModal,
+    scrollToAdvertise,
+    closeMiniYt,
     downloadEpkText,
     copyText
   });
@@ -1118,6 +1168,7 @@
   // -------------------------------------------------------------------------
   async function init() {
     setupOverlayAccessibility();
+    setupScrollHeader();
 
     // Load static catalog JSON
     try {

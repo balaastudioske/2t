@@ -8,6 +8,17 @@ body {
   background-color: #FAF8F5;
   color: #1C1917;
   overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Scroll-aware smart top header (hides on scroll down, shows on scroll up) */
+#main-header {
+  transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s ease;
+  will-change: transform;
+}
+
+#main-header.header-hidden {
+  transform: translateY(-100%);
 }
 
 /* Iconic Rasta Tri-Color Ribbon */
@@ -39,20 +50,44 @@ body {
   );
 }
 
-.rasta-badge-dot {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
+/* Subtle attention-grabbing motion for Support & Follow/Subscribe buttons */
+@keyframes supportPulse {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    box-shadow: 0 0 0 0 rgba(245, 183, 0, 0.45);
+  }
+  50% {
+    transform: translateY(-1.5px) scale(1.025);
+    box-shadow: 0 0 0 6px rgba(245, 183, 0, 0);
+  }
 }
 
-.rasta-badge-dot::before {
-  content: '';
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-  background: #C82829;
-  box-shadow: 11px 0 0 #F5B700, 22px 0 0 #15803D;
-  margin-right: 24px;
+@keyframes followNudge {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    box-shadow: 0 0 0 0 rgba(200, 40, 41, 0.4);
+  }
+  50% {
+    transform: translateY(-1.5px) scale(1.025);
+    box-shadow: 0 0 0 6px rgba(200, 40, 41, 0);
+  }
+}
+
+.btn-support-motion {
+  animation: supportPulse 2.6s ease-in-out infinite;
+}
+
+.btn-follow-motion {
+  animation: followNudge 2.9s ease-in-out infinite;
+  animation-delay: 0.6s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-support-motion,
+  .btn-follow-motion,
+  .eq-bar {
+    animation: none !important;
+  }
 }
 
 .pillar-view {
@@ -126,7 +161,7 @@ textarea:focus-visible {
 
 /* Print EPK clean formatting */
 @media print {
-  header, footer, nav, #toast, #cart-overlay, #size-guide-modal, #tourism-modal, #checkout-modal {
+  header, footer, nav, #toast, #cart-overlay, #size-guide-modal, #tourism-modal, #checkout-modal, #mini-yt-widget {
     display: none !important;
   }
   body {

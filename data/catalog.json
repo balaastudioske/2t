@@ -10,16 +10,18 @@
     { "id": "kigali", "label": "Kigali (Same/Next-Day Courier)", "feeUSD": 3 },
     { "id": "nairobi", "label": "Nairobi (2–4 Business Days)", "feeUSD": 12 },
     { "id": "kampala", "label": "Kampala (2–3 Business Days)", "feeUSD": 10 },
-    { "id": "dar", "label": "Dar es Salaam / Zanzibar (3–5 Days)", "feeUSD": 15 }
+    { "id": "dar", "label": "Dar es Salaam / Zanzibar (3–5 Days)", "feeUSD": 15 },
+    { "id": "bujumbura", "label": "Bujumbura / Goma / Bukavu (3–6 Days)", "feeUSD": 14 }
   ],
   "milestones": [
-    { "year": "2005", "category": "music", "title": "Solo Debut — “Shoot the Aids”", "desc": "Launches his solo roots reggae career after Kabuga church choirs, Gitwe College, and Bethel College choirs, uniting music with public health advocacy." },
+    { "year": "Early Roots", "category": "music", "title": "Raised Singing at Rusororo", "desc": "Discovered his voice singing in church choirs in Rusororo, Rwanda, followed by school choirs at Gitwe College and Bethel College." },
+    { "year": "2005", "category": "music", "title": "Solo Debut — “Shoot the Aids”", "desc": "Launches his solo roots reggae career uniting conscious music with public health education—promoting both Peace and Love and human health." },
     { "year": "2013", "category": "music", "title": "Debut Album “Peace and Love” (Amahoro n'Urukundo)", "desc": "Releases his landmark album featuring “Smile”, “Ntakiruta Imana”, “Plus Belle”, “Fasha”, “Preach Peace And Love”, “Bye Bye”, “Hospital”, and “Umuntu Ni Nk’undi”." },
-    { "year": "2013–2016", "category": "health", "title": "King Faisal Hospital Scholarship & MPD Band", "desc": "Serves patients as a clinical nurse at Kigali’s King Faisal Hospital—receiving crucial institutional and scholarship support—while founding the Music for Peace and Development (MPD) band." },
-    { "year": "2016", "category": "music", "title": "Regional Stages: River Nile Festival, Burundi & TK Dube", "desc": "Expands across East Africa performing at Uganda’s River Nile Festival in Jinja, shows in Burundi, annual Bob Marley Day tributes, and connecting with TK Dube (son of Lucky Dube)." },
-    { "year": "2017", "category": "music", "title": "11-Venue “Peace and Love” National Live Reggae Tour", "desc": "Headlines an expansive 11-venue live reggae tour across Rwanda with the MPD Band, spreading messages of unity, resilience, and support for orphans and widows." },
-    { "year": "2021", "category": "music", "title": "Zanzibar Reggae Festival & “Champion Woman” ft. Nazizi", "desc": "Represents Rwanda at Stone Town’s annual Zanzibar Reggae Festival and releases the 4K hit duet “Champion Woman” with Kenyan reggae legend Nazizi (prod. Mwax the Herbalist / Lance Media Kenya)." },
-    { "year": "2024", "category": "music", "title": "Zanzibar Return & Vybez Radio Kenya Acoustic Sessions", "desc": "Returns to the Zanzibar Reggae Festival stage and delivers acclaimed live acoustic reggae sessions on Nairobi’s Vybez Radio alongside Nazizi and Muzikal Sheriff." },
+    { "year": "2013–2016", "category": "health", "title": "Registered Nurse — King Faisal Hospital, The Nairobi Hospital, Bdoors & E-Tiba", "desc": "Serves patients as a Registered Nurse across King Faisal Hospital (Kigali) and The Nairobi Hospital, alongside healthcare & wellness work with Bdoors Company and E-Tiba, while founding the Music for Peace and Development (MPD) band." },
+    { "year": "2016", "category": "music", "title": "Regional Stages: Burundi, DRC, River Nile Festival & TK Dube", "desc": "Expands across East Africa performing in Burundi, Congo (DRC), Uganda’s River Nile Festival in Jinja, annual Bob Marley Day tributes, and connecting with TK Dube (son of Lucky Dube)." },
+    { "year": "2017", "category": "music", "title": "11-Venue “Peace and Love” National Live Reggae Tour", "desc": "Headlines an expansive 11-venue live reggae tour across Rwanda with the MPD Band, spreading unity, resilience, and support for orphans and widows." },
+    { "year": "2021", "category": "music", "title": "Zanzibar Reggae Festival & “Champion Woman” ft. Nazizi", "desc": "Represents Rwanda at Stone Town’s Zanzibar Reggae Festival and releases the 4K duet “Champion Woman” with Kenyan reggae legend Nazizi, alongside collaborations with Jahpillar Indaba (Kenya) and Tsunami Band (Uganda)." },
+    { "year": "2024", "category": "music", "title": "Zanzibar Return & Vybez Radio Kenya Acoustic Sessions", "desc": "Returns to the Zanzibar Reggae Festival stage and delivers live acoustic reggae sessions on Nairobi’s Vybez Radio." },
     { "year": "2025", "category": "music", "title": "“Salamu” with Warriors From The East", "desc": "Featured in April 2025 on “Salamu” from Warriors From The East’s pan-East African roots album Tazama Mashariki." },
     { "year": "2026", "category": "music", "title": "“Rwanda Kigali” (Mar) & Acoustic Guitar EP (Sept)", "desc": "Drops the Kigali anthem “Rwanda Kigali” ft. Sine Jahlove in March 2026, followed by his intimate self-titled Acoustic Guitar EP in September 2026." }
   ],
@@ -57,7 +59,7 @@
     },
     {
       "id": "salamu-2025",
-      "title": "Salamu — Warriors From The East ft. 2T",
+      "title": "Salamu — Warriors From The East ft. 2T Reggae Man",
       "year": "Apr 2025",
       "type": "Album Feature • Tazama Mashariki",
       "tracks": ["Salamu (Tazama Mashariki)"],
@@ -139,7 +141,7 @@
       "year": "2005",
       "type": "Classic Single • Health Advocacy",
       "tracks": ["Shoot the Aids (2005 Debut)"],
-      "highlight": "2T Reggae Man’s first solo single uniting his clinical nursing calling with conscious reggae public health education.",
+      "highlight": "2T Reggae Man’s first solo single uniting his Registered Nurse calling with conscious reggae public health education.",
       "color": "from-rasta-red to-rasta-green",
       "coverImage": "/images/nursing-care.svg",
       "youtubeUrl": "https://www.youtube.com/results?search_query=2T+Reggae+Man+Rwanda+reggae",
@@ -166,6 +168,11 @@
     }
   ],
   "fashionProducts": [
+    { "id": "p14", "name": "Peace & Love / Amani na Upendo Official Tee", "category": "Official 2T Reggae Man Brand", "priceUSD": 28, "sizes": ["S", "M", "L", "XL"], "icon": "fa-guitar", "bg": "from-rasta-goldDark to-rasta-obsidian", "image": "/images/merch-peace-love-tees.jpg", "tag": "2T Reggae Man Brand", "inStock": true },
+    { "id": "p15", "name": "2T Reggae Man KIGALI Rasta Cap", "category": "Official 2T Reggae Man Brand", "priceUSD": 24, "sizes": ["One Size"], "icon": "fa-hat-cowboy", "bg": "from-rasta-green to-rasta-obsidian", "image": "/images/merch-kigali-cap.jpg", "tag": "Kigali Brand Edition", "inStock": true },
+    { "id": "p16", "name": "2T Reggae Man NAIROBI Rasta Cap", "category": "Official 2T Reggae Man Brand", "priceUSD": 24, "sizes": ["One Size"], "icon": "fa-hat-cowboy", "bg": "from-rasta-red to-rasta-obsidian", "image": "/images/merch-nairobi-cap.jpg", "tag": "Nairobi Brand Edition", "inStock": true },
+    { "id": "p17", "name": "2T Reggae Man Rasta Tri-Stripe Bomber Jacket", "category": "Official 2T Reggae Man Brand", "priceUSD": 72, "sizes": ["S", "M", "L", "XL"], "icon": "fa-shirt", "bg": "from-rasta-green to-rasta-obsidian", "image": "/images/fashion-jacket.svg", "tag": "2T Reggae Man Brand", "inStock": true },
+    { "id": "p18", "name": "2T Reggae Man Afro-Reggae Linen Shirt", "category": "Official 2T Reggae Man Brand", "priceUSD": 42, "sizes": ["S", "M", "L", "XL"], "icon": "fa-shirt", "bg": "from-rasta-red to-rasta-obsidian", "image": "/images/fashion-merch.svg", "tag": "2T Reggae Man Brand", "inStock": true },
     { "id": "p1", "name": "Campus Black & White Suede Sneakers", "category": "Footwear", "priceUSD": 58, "sizes": ["EU 39", "EU 40", "EU 41", "EU 42", "EU 43", "EU 44"], "icon": "fa-shoe-prints", "bg": "from-stone-900 to-rasta-obsidian", "image": "/images/shoe-campus-suede.jpg", "tag": "Best Seller", "inStock": true },
     { "id": "p2", "name": "Nairobi Black Tassel Leather Loafers", "category": "Footwear", "priceUSD": 68, "sizes": ["EU 40", "EU 41", "EU 42", "EU 43", "EU 44"], "icon": "fa-shoe-prints", "bg": "from-stone-900 to-rasta-obsidian", "image": "/images/shoe-black-tassel-loafer.jpg", "tag": "Smart Casual", "inStock": true },
     { "id": "p3", "name": "Kigali Red-Sole Formal Oxfords", "category": "Footwear", "priceUSD": 78, "sizes": ["EU 40", "EU 41", "EU 42", "EU 43", "EU 44", "EU 45"], "icon": "fa-shoe-prints", "bg": "from-rasta-red to-rasta-obsidian", "image": "/images/shoe-oxford-red-sole.jpg", "tag": "Executive", "inStock": true },
@@ -178,12 +185,7 @@
     { "id": "p10", "name": "Two-Tone Olive & Black Rugged Boots", "category": "Footwear", "priceUSD": 75, "sizes": ["EU 36", "EU 38", "EU 40", "EU 41", "EU 42", "EU 43", "EU 44", "EU 45"], "icon": "fa-shoe-prints", "bg": "from-rasta-green to-rasta-obsidian", "image": "/images/shoe-boot-olive.jpg", "tag": "All-Weather", "inStock": true },
     { "id": "p11", "name": "Two-Tone Crimson & Black Rugged Boots", "category": "Footwear", "priceUSD": 75, "sizes": ["EU 36", "EU 38", "EU 40", "EU 41", "EU 42", "EU 43", "EU 44", "EU 45"], "icon": "fa-shoe-prints", "bg": "from-rasta-red to-rasta-obsidian", "image": "/images/shoe-boot-red.jpg", "tag": "Statement", "inStock": true },
     { "id": "p12", "name": "Two-Tone Cobalt & Black Rugged Boots", "category": "Footwear", "priceUSD": 75, "sizes": ["EU 36", "EU 38", "EU 40", "EU 41", "EU 42", "EU 43", "EU 44", "EU 45"], "icon": "fa-shoe-prints", "bg": "from-stone-900 to-rasta-obsidian", "image": "/images/shoe-boot-cobalt.jpg", "tag": "Bold Drop", "inStock": true },
-    { "id": "p13", "name": "Two-Tone Slate Grey & Black Boots", "category": "Footwear", "priceUSD": 75, "sizes": ["EU 36", "EU 38", "EU 40", "EU 41", "EU 42", "EU 43", "EU 44", "EU 45"], "icon": "fa-shoe-prints", "bg": "from-stone-800 to-rasta-obsidian", "image": "/images/shoe-boot-grey.jpg", "tag": "Classic", "inStock": true },
-    { "id": "p14", "name": "Peace & Love / Amani na Upendo Official Tee", "category": "Official 2T Merch", "priceUSD": 28, "sizes": ["S", "M", "L", "XL"], "icon": "fa-guitar", "bg": "from-rasta-goldDark to-rasta-obsidian", "image": "/images/merch-peace-love-tees.jpg", "tag": "Official 2T Merch", "inStock": true },
-    { "id": "p15", "name": "2T Reggae Man KIGALI Rasta Cap", "category": "Official 2T Merch", "priceUSD": 24, "sizes": ["One Size"], "icon": "fa-hat-cowboy", "bg": "from-rasta-green to-rasta-obsidian", "image": "/images/merch-kigali-cap.jpg", "tag": "Kigali Edition", "inStock": true },
-    { "id": "p16", "name": "2T Reggae Man NAIROBI Rasta Cap", "category": "Official 2T Merch", "priceUSD": 24, "sizes": ["One Size"], "icon": "fa-hat-cowboy", "bg": "from-rasta-red to-rasta-obsidian", "image": "/images/merch-nairobi-cap.jpg", "tag": "Nairobi Edition", "inStock": true },
-    { "id": "p17", "name": "Rasta Roots Tri-Stripe Bomber Jacket", "category": "Apparel", "priceUSD": 72, "sizes": ["S", "M", "L", "XL"], "icon": "fa-shirt", "bg": "from-rasta-green to-rasta-obsidian", "image": "/images/fashion-jacket.svg", "tag": "Limited Rasta Edition", "inStock": true },
-    { "id": "p18", "name": "Afro-Reggae Linen Button Shirt", "category": "Apparel", "priceUSD": 42, "sizes": ["S", "M", "L", "XL"], "icon": "fa-shirt", "bg": "from-rasta-red to-rasta-obsidian", "image": "/images/fashion-merch.svg", "tag": "New Arrival", "inStock": true }
+    { "id": "p13", "name": "Two-Tone Slate Grey & Black Boots", "category": "Footwear", "priceUSD": 75, "sizes": ["EU 36", "EU 38", "EU 40", "EU 41", "EU 42", "EU 43", "EU 44", "EU 45"], "icon": "fa-shoe-prints", "bg": "from-stone-800 to-rasta-obsidian", "image": "/images/shoe-boot-grey.jpg", "tag": "Classic", "inStock": true }
   ],
   "tourismExperiences": [
     {
@@ -193,7 +195,7 @@
       "priceUSD": 65,
       "badge": "Signature Host",
       "image": "/images/tourism-kigali.svg",
-      "desc": "Explore Kigali’s vibrant neighborhoods, local art markets, and hilltop panoramas, culminating in an intimate live acoustic guitar reggae evening with 2T."
+      "desc": "Explore Kigali’s vibrant neighborhoods, local art markets, and hilltop panoramas, culminating in an intimate live acoustic guitar reggae evening with 2T Reggae Man."
     },
     {
       "id": "exp-bugesera",
@@ -202,16 +204,16 @@
       "priceUSD": 95,
       "badge": "5.2K Vlog Inspired",
       "image": "/images/outreach-peace-love.svg",
-      "desc": "Walk the trail featured in 2T’s popular #VisitRwanda vlog—visiting Nyamata’s historical sites, tranquil lakesides, and the welcoming Rastafari Garden."
+      "desc": "Walk the trail featured in 2T Reggae Man’s popular #VisitRwanda vlog—visiting Nyamata’s historical sites, tranquil lakesides, and the welcoming Rastafari Garden."
     },
     {
       "id": "exp-ea-circuit",
       "title": "East Africa Reggae & Coastal Circuit",
-      "duration": "5–7 Days • Kigali – Nairobi – Mombasa – Zanzibar",
+      "duration": "5–7 Days • Kigali – Bujumbura – Goma – Nairobi – Zanzibar",
       "priceUSD": 650,
       "badge": "Cross-Border",
       "image": "/images/tourism-zanzibar.svg",
-      "desc": "A curated music-and-culture journey connecting Kigali’s hills, Nairobi’s reggae studios, Jinja’s Nile vibes, Mombasa’s Swahili coast, and Zanzibar’s historic Stone Town."
+      "desc": "A curated music-and-culture journey connecting Rwanda’s hills, Burundi & Congo (DRC) border lakesides, Nairobi’s reggae studios, Jinja’s Nile vibes, Mombasa’s Swahili coast, and Zanzibar’s historic Stone Town."
     },
     {
       "id": "exp-custom",
@@ -220,13 +222,13 @@
       "priceUSD": 140,
       "badge": "Per Day Base",
       "image": "/images/tourism-kigali.svg",
-      "desc": "Tailored hosting across Rwanda’s Volcanoes National Park, Lake Kivu, or Nyungwe Forest—coordinated with locally licensed operators and 2T’s nurse-host reassurance."
+      "desc": "Tailored hosting across Rwanda’s Volcanoes National Park, Lake Kivu, or Nyungwe Forest—coordinated with locally licensed operators and 2T Reggae Man’s Registered Nurse reassurance."
     }
   ],
   "donationTiers": [
-    { "usd": 5, "title": "Fan Tip", "desc": "Buy 2T a cup of Rwandan coffee & support independent acoustic recordings." },
+    { "usd": 5, "title": "Fan Tip", "desc": "Buy 2T Reggae Man a cup of Rwandan coffee & support independent acoustic recordings." },
     { "usd": 25, "title": "Youth Music Workshop Materials", "desc": "Funds guitar strings, songbooks, and percussion tools for local youth." },
     { "usd": 50, "title": "Community & Orphanage Visit Support", "desc": "Helps provide essentials and live healing music sessions for orphans & widows." },
-    { "usd": 100, "title": "Studio & Regional Outreach Backing", "desc": "Backs studio production and Peace & Love community concerts across East Africa." }
+    { "usd": 100, "title": "Studio & Regional Outreach Backing", "desc": "Backs studio production and Peace & Love community concerts across Rwanda, Kenya, Uganda, Tanzania, Burundi & DRC." }
   ]
 }
