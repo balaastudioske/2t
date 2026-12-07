@@ -51,11 +51,11 @@
 
   const translations = {
     EN: {
-      taglineShort: 'Healing Body, Soul & Journey',
+      taglineShort: 'Music · Care · Travel · Style',
       navHome: 'Home', navBio: 'Bio', navMusic: 'Music', navHealth: 'Health',
       navFashion: 'Fashion', navTourism: 'Tourism', navSupport: 'Support',
       heroBadge: 'East Africa — Rwanda • Kenya • Uganda • Tanzania/Zanzibar • Burundi • Congo (DRC)',
-      heroHeadline: 'Healing Body, Soul, and Journey.',
+      heroHeadline: 'Music. Care. Journeys. Style.',
       heroSub: 'Roots Reggae Artist. Registered Nurse. Cultural Host. Entrepreneur. Bridging conscious reggae music, compassionate nursing care, authentic East African tourism, and 2T Reggae Man fashion across Rwanda, Kenya, Uganda, Tanzania/Zanzibar, Burundi, and Congo (DRC).',
       ctaMusic: 'Explore Music', ctaBook: 'Book Services',
       hubTitle: 'What Brings You Here Today?',
@@ -66,7 +66,7 @@
       navHome: 'Nyumbani', navBio: 'Wasifu', navMusic: 'Muziki', navHealth: 'Afya',
       navFashion: 'Mitindo', navTourism: 'Utalii', navSupport: 'Unga Mkono',
       heroBadge: 'Afrika Mashariki — Rwanda • Kenya • Uganda • Tanzania/Zanzibar • Burundi • Kongo (DRC)',
-      heroHeadline: 'Kuponya Mwili, Roho, na Safari.',
+      heroHeadline: 'Muziki. Huduma. Safari. Mitindo.',
       heroSub: 'Msanii wa Reggae. Muuguzi Aliyesajiliwa. Mwenyeji wa Utalii. Mjasiriamali. Kuunganisha muziki wa reggae, huduma za uuguzi nyumbani, utalii wa kitamaduni, na mitindo ya 2T Reggae Man.',
       ctaMusic: 'Sikiliza Muziki', ctaBook: 'Weka Nafasi',
       hubTitle: 'Ni Nini Kinakuleta Hapa Leo?',
@@ -77,7 +77,7 @@
       navHome: 'Ahabanza', navBio: 'Amateka', navMusic: 'Umuziki', navHealth: 'Ubuzima',
       navFashion: 'Imyambaro', navTourism: 'Ubukerarugendo', navSupport: 'Gushyigikira',
       heroBadge: 'Afurika y’Iburasirazuba — Rwanda • Kenya • Uganda • Tanzania/Zanzibar • Burundi • Kongo (DRC)',
-      heroHeadline: 'Gukiza Umubiri, Roho, n’Urugendo.',
+      heroHeadline: 'Umuziki. Kwita ku bandi. Ingendo. Imideli.',
       heroSub: 'Umuhanzi wa Reggae. Umuforomo w’Umwuga. Uwakira abashyitsi. Rwiyemezamirimo. Guhuza umuziki wa Reggae, ubuvuzi bw’umuforomo mu rugo, ubukerarugendo n’ubucuruzi bw’imyambaro ya 2T Reggae Man.',
       ctaMusic: 'Umva Umuziki', ctaBook: 'Saba Serivisi',
       hubTitle: 'Ni Iki Kigushishikaje Uyu Munsi?',
@@ -88,7 +88,7 @@
       navHome: 'Accueil', navBio: 'Bio', navMusic: 'Musique', navHealth: 'Santé',
       navFashion: 'Mode', navTourism: 'Tourisme', navSupport: 'Soutenir',
       heroBadge: 'Afrique de l’Est — Rwanda • Kenya • Ouganda • Tanzanie/Zanzibar • Burundi • Congo (RDC)',
-      heroHeadline: 'Guérir le Corps, l’Âme et le Voyage.',
+      heroHeadline: 'Musique. Soins. Voyages. Style.',
       heroSub: 'Artiste Reggae Roots. Infirmier Diplômé. Hôte Culturel. Entrepreneur. Alliant reggae roots, soins infirmiers à domicile, tourisme culturel et mode 2T Reggae Man au Rwanda, Kenya, Ouganda, Tanzanie/Zanzibar, Burundi et Congo (RDC).',
       ctaMusic: 'Écouter la Musique', ctaBook: 'Réserver',
       hubTitle: 'Qu’est-ce qui vous amène aujourd’hui ?',
@@ -96,7 +96,8 @@
     }
   };
 
-  const audioEngine = new window.ReggaePreviewEngine();
+  const audioEngine = { progress: 0, onProgress: null, onEnded: null };
+  let playerTimer = null;
 
   // -------------------------------------------------------------------------
   // 2. STORAGE & API HELPERS
@@ -151,6 +152,9 @@
     if (!Array.isArray(store[collection])) store[collection] = [];
     store[collection].unshift(record);
     saveStorage(STORAGE_KEYS.SUBMISSIONS, store);
+    // Firebase receives the request in production; local storage remains an
+    // offline fallback and does not pretend to be a payment processor.
+    window.submitSiteLead?.(collection, record).catch(() => {});
   }
 
   async function apiRequest(url, options = {}) {
@@ -325,7 +329,7 @@
       <div class="bg-white rounded-2xl overflow-hidden border border-stone-200 shadow-sm flex flex-col justify-between hover:shadow-xl hover:border-rasta-gold transition-all group" data-track-card="${idx}">
         <div>
           <div class="relative aspect-[16/10] overflow-hidden bg-rasta-obsidian">
-            <img src="${escapeHtml(item.coverImage || '/images/ep-acoustic-cover.svg')}" alt="${escapeHtml(item.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+            <img src="${escapeHtml(item.coverImage || '/images/2t-stage-peace-love.jpg')}" alt="${escapeHtml(item.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
             <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent"></div>
             <div class="absolute top-3 left-3">
               <span class="px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-sm border border-rasta-gold/40 text-rasta-gold text-[10px] font-bold uppercase tracking-wider">${escapeHtml(item.year)} • ${escapeHtml(item.type)}</span>
@@ -347,7 +351,7 @@
         </div>
         <div class="px-5 py-3 bg-sand-50 border-t border-stone-100 flex items-center justify-between gap-2">
           <button onclick="playTrack(${idx})" class="text-xs font-bold text-rasta-greenDark hover:text-rasta-red flex items-center gap-1.5 transition-colors">
-            <i class="fa-solid fa-headphones"></i> Preview (${item.bpm || 78} BPM)
+            <i class="fa-brands fa-youtube"></i> Play official release
           </button>
           <div class="flex items-center gap-2">
             ${item.youtubeId ? `<button onclick="playYouTubeVideo('${escapeHtml(item.youtubeId)}', '${escapeHtml(item.title)}')" class="px-2.5 py-1 rounded-lg bg-rasta-red text-white hover:bg-rasta-redDark text-[11px] font-bold transition-colors flex items-center gap-1"><i class="fa-brands fa-youtube"></i> Watch Video</button>` : (item.youtubeUrl ? `<a href="${escapeHtml(item.youtubeUrl)}" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-rasta-red/10 hover:bg-rasta-red text-rasta-red hover:text-white text-[11px] font-bold transition-colors flex items-center gap-1"><i class="fa-brands fa-youtube"></i> Watch</a>` : '')}
@@ -362,7 +366,7 @@
   function renderYouTubeTheater() {
     const tabsEl = document.getElementById('yt-theater-tabs');
     if (!tabsEl) return;
-    const videoTracks = (state.catalog.discography || []).filter(d => d.youtubeId);
+    const videoTracks = (state.catalog.discography || []).filter(d => d.youtubeId && /^[\w-]{11}$/.test(d.youtubeId));
     tabsEl.innerHTML = videoTracks.map((t, i) => `
       <button type="button" onclick="playYouTubeVideo('${escapeHtml(t.youtubeId)}', '${escapeHtml(t.title)}')" data-yt-id="${escapeHtml(t.youtubeId)}" class="yt-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${i === 0 ? 'bg-rasta-gold text-rasta-obsidian' : 'bg-white/10 text-stone-200 hover:bg-white/20'}">
         <i class="fa-solid fa-play text-[10px] mr-1"></i> ${escapeHtml(t.title.split('—')[0].trim())}
@@ -376,7 +380,7 @@
     const extEl = document.getElementById('yt-theater-external');
     const theater = document.getElementById('youtube-theater');
     if (iframe) {
-      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(youtubeId)}?autoplay=1&rel=0`;
+      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(youtubeId)}?autoplay=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(window.location.origin)}`;
     }
     if (titleEl) titleEl.textContent = title;
     if (extEl) extEl.href = `https://www.youtube.com/watch?v=${encodeURIComponent(youtubeId)}`;
@@ -412,7 +416,7 @@
     const eq = document.getElementById('player-eq');
 
     if (titleEl) titleEl.textContent = `${track.title} (${track.tracks[0]})`;
-    if (metaEl) metaEl.textContent = `${track.year} • ${track.type} • Key of ${track.key || 'G'} • Roots Acoustic Preview`;
+    if (metaEl) metaEl.textContent = `${track.year} • ${track.type} • Official YouTube release`;
     if (coverEl && track.coverImage) coverEl.src = track.coverImage;
     if (ytBtn && track.youtubeUrl) ytBtn.href = track.youtubeUrl;
     if (playBtn) {
@@ -447,8 +451,21 @@
       return;
     }
     state.currentTrackIndex = index;
+    if (!discography[index].youtubeId) {
+      state.isPlaying = false;
+      window.open(discography[index].youtubeUrl || 'https://www.youtube.com/@2t_reggae_man', '_blank', 'noopener');
+      updatePlayerMeta();
+      return;
+    }
     state.isPlaying = true;
-    audioEngine.play(discography[index], 0);
+    audioEngine.progress = 0;
+    clearInterval(playerTimer);
+    playerTimer = setInterval(() => {
+      audioEngine.progress = Math.min(30, audioEngine.progress + 1);
+      updatePlayerProgress(audioEngine.progress, 30);
+      if (audioEngine.progress >= 30) { clearInterval(playerTimer); state.isPlaying = false; updatePlayerMeta(); }
+    }, 1000);
+    playYouTubeVideo(discography[index].youtubeId, discography[index].title);
     updatePlayerProgress(0, 30);
     updatePlayerMeta();
   }
@@ -460,11 +477,14 @@
 
     if (state.isPlaying) {
       state.isPlaying = false;
-      audioEngine.pause();
+      clearInterval(playerTimer);
+      document.getElementById('yt-theater-iframe')?.contentWindow?.postMessage('{"event":"command","func":"pauseVideo","args":[]}', '*');
     } else {
       state.isPlaying = true;
-      const startAt = audioEngine.progress >= 29.5 ? 0 : audioEngine.progress;
-      audioEngine.play(track, startAt);
+      if (!track.youtubeId) { state.isPlaying = false; window.open(track.youtubeUrl || 'https://www.youtube.com/@2t_reggae_man', '_blank', 'noopener'); updatePlayerMeta(); return; }
+      playYouTubeVideo(track.youtubeId, track.title);
+      clearInterval(playerTimer);
+      playerTimer = setInterval(() => { audioEngine.progress = Math.min(30, audioEngine.progress + 1); updatePlayerProgress(audioEngine.progress, 30); }, 1000);
     }
     updatePlayerMeta();
   }
@@ -485,15 +505,14 @@
     const rect = e.currentTarget.getBoundingClientRect();
     const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
     const targetSec = ratio * 30;
-    audioEngine.seek(targetSec);
-    if (state.isPlaying) {
-      audioEngine.play(state.catalog.discography[state.currentTrackIndex], targetSec);
-    }
+    audioEngine.progress = targetSec;
+    updatePlayerProgress(targetSec, 30);
+    document.getElementById('yt-theater-iframe')?.contentWindow?.postMessage(JSON.stringify({ event: 'command', func: 'seekTo', args: [targetSec, true] }), '*');
   }
 
   function toggleMute() {
     state.isMuted = !state.isMuted;
-    audioEngine.setMuted(state.isMuted);
+    document.getElementById('yt-theater-iframe')?.contentWindow?.postMessage(`{"event":"command","func":"${state.isMuted ? 'mute' : 'unMute'}","args":[]}`, '*');
     const btn = document.getElementById('player-mute-btn');
     if (btn) {
       btn.innerHTML = state.isMuted
@@ -557,7 +576,7 @@
   }
 
   // -------------------------------------------------------------------------
-  // 8. HEALTH CALLBACK FORM (PRIVACY-FIRST)
+  // 8. HEALTH CALLBACK FORM
   // -------------------------------------------------------------------------
   function handleHealthCallback(e) {
     e.preventDefault();
@@ -615,7 +634,7 @@
         <div class="bg-white rounded-2xl overflow-hidden border border-stone-200/90 shadow-sm flex flex-col justify-between group hover:shadow-xl hover:border-rasta-gold transition-all">
           <div>
             <div class="aspect-[4/3] bg-rasta-obsidian relative overflow-hidden">
-              <img src="${escapeHtml(p.image || '/images/fashion-sneakers.svg')}" alt="${escapeHtml(p.name)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+              <img src="${escapeHtml(p.image || '/images/shoe-campus-suede.jpg')}" alt="${escapeHtml(p.name)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
               <div class="absolute top-3 left-3 right-3 flex justify-between items-start">
                 <span class="px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-sm border border-rasta-gold/40 text-rasta-gold text-[10px] font-bold uppercase tracking-wider">${escapeHtml(p.tag)}</span>
                 <span class="px-2 py-0.5 rounded-md bg-black/60 text-[10px] font-semibold text-stone-200">${escapeHtml(p.category)}</span>
@@ -737,14 +756,11 @@
     }
     const subtotalUSD = state.cart.reduce((sum, i) => sum + (i.priceUSD * i.qty), 0);
     const shippingFeeUSD = getShippingFeeUSD();
-    const gateway = document.getElementById('checkout-gateway').value;
-
-    document.getElementById('checkout-order-summary').textContent =
-      `${state.cart.reduce((s, i) => s + i.qty, 0)} item(s) • Total: ${formatPrice(subtotalUSD + shippingFeeUSD)} via ${gateway.split('(')[0].trim()}`;
-    document.getElementById('checkout-form-view').classList.remove('hidden');
-    document.getElementById('checkout-receipt-view').classList.add('hidden');
-    toggleCart(false);
-    document.getElementById('checkout-modal').classList.remove('hidden');
+    const zone = document.getElementById('shipping-zone');
+    const shippingZone = zone.options[zone.selectedIndex]?.text || 'Selected delivery zone';
+    const items = state.cart.map(item => `${item.qty}x ${item.name} (${item.size})`).join(', ');
+    const text = encodeURIComponent(`Hello 2T Style! I would like to order: ${items}. Estimated total: ${formatPrice(subtotalUSD + shippingFeeUSD)}. Delivery zone: ${shippingZone}. Please confirm stock, delivery and payment details.`);
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, '_blank', 'noopener');
   }
 
   function submitCheckoutOrder(e) {
@@ -814,26 +830,15 @@
     if (!grid) return;
     const experiences = state.catalog.tourismExperiences || [];
     grid.innerHTML = experiences.map(exp => `
-      <div class="bg-white rounded-2xl overflow-hidden border border-stone-200 shadow-sm flex flex-col justify-between hover:border-rasta-gold hover:shadow-xl transition-all group">
+      <div class="bg-white rounded-2xl border border-stone-200 shadow-sm flex flex-col justify-between hover:border-rasta-gold hover:shadow-xl transition-all group">
         <div>
-          <div class="aspect-[16/9] relative overflow-hidden bg-rasta-obsidian">
-            <img src="${escapeHtml(exp.image || '/images/tourism-kigali.svg')}" alt="${escapeHtml(exp.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/25"></div>
-            <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
-              <span class="px-3 py-1 rounded-full bg-rasta-red text-white text-xs font-bold shadow">${escapeHtml(exp.badge)}</span>
-              <span class="px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-sm text-rasta-gold text-[11px] font-semibold">${escapeHtml(exp.duration)}</span>
-            </div>
-          </div>
+          <div class="p-6 pb-0 flex items-center justify-between gap-3"><span class="px-3 py-1 rounded-full bg-rasta-green text-white text-xs font-bold">${escapeHtml(exp.badge)}</span><span class="text-xs text-stone-500">${escapeHtml(exp.duration)}</span></div>
           <div class="p-6 pb-3">
             <h3 class="font-serif text-xl font-bold text-forest-950">${escapeHtml(exp.title)}</h3>
             <p class="text-sm text-stone-600 mt-2 leading-relaxed">${escapeHtml(exp.desc)}</p>
           </div>
         </div>
-        <div class="px-6 py-4 bg-sand-50 border-t border-stone-100 flex items-center justify-between gap-4">
-          <div>
-            <span class="block text-[11px] uppercase tracking-wider text-stone-400 font-semibold">Starting From</span>
-            <span class="text-lg font-bold text-rasta-greenDark">${formatPrice(exp.priceUSD)}</span>
-          </div>
+        <div class="px-6 py-4 bg-sand-50 border-t border-stone-100 flex items-center justify-end gap-4">
           <button onclick="openTourismModal('${escapeHtml(exp.title)}')" class="px-5 py-2.5 rounded-xl bg-rasta-obsidian hover:bg-rasta-greenDark text-rasta-gold text-xs sm:text-sm font-bold transition-colors">
             Inquire / Book
           </button>
@@ -991,11 +996,6 @@
     }, 80);
   }
 
-  function closeMiniYt() {
-    const el = document.getElementById('mini-yt-widget');
-    if (el) el.remove();
-  }
-
   function setupScrollHeader() {
     const header = document.getElementById('main-header');
     if (!header) return;
@@ -1030,7 +1030,7 @@
       '2T REGGAE MAN (PEACE AND LOVE) — ELECTRONIC PRESS KIT (2026)',
       '====================================================================',
       'Real Name (Bio): Felicien Ntakirutimana',
-      'Tagline: Healing Body, Soul, and Journey.',
+      'Tagline: Music. Care. Journeys. Style.',
       'Mission:',
       '  - Promote Peace and Love through music & art',
       '  - Promote human health physically & psychologically',
@@ -1158,7 +1158,6 @@
     openSizeGuideModal,
     closeModal,
     scrollToAdvertise,
-    closeMiniYt,
     downloadEpkText,
     copyText
   });
@@ -1176,6 +1175,26 @@
       state.catalog = catalog;
     } catch {
       showToast('Could not load catalog data', true);
+    }
+
+    // Firestore is the live source in production. The JSON file remains a safe
+    // local-development fallback, so the public site never becomes blank.
+    const managedContent = await (window.siteDataReady || Promise.resolve(null));
+    if (managedContent?.catalog && typeof managedContent.catalog === 'object') {
+      state.catalog = { ...state.catalog, ...managedContent.catalog };
+    }
+    const support = managedContent?.profile?.support;
+    if (support) {
+      const whatsapp = String(managedContent.profile.whatsapp || WHATSAPP_NUMBER).replace(/\D/g, '');
+      const whatsappLink = `https://wa.me/${whatsapp}`;
+      const whatsappEl = document.getElementById('support-whatsapp');
+      if (whatsappEl) { whatsappEl.href = whatsappLink; whatsappEl.textContent = managedContent.profile.whatsapp || `+${whatsapp}`; }
+      const mobileEl = document.getElementById('support-mobile-money');
+      if (mobileEl && (support.mtnMoMo || support.safaricom)) mobileEl.textContent = [support.mtnMoMo && `MTN MoMo: ${support.mtnMoMo}`, support.safaricom && `Safaricom: ${support.safaricom}`].filter(Boolean).join(' · ');
+      const paypalEl = document.getElementById('support-paypal');
+      if (paypalEl && support.paypal) paypalEl.textContent = `PayPal: ${support.paypal}`;
+      const confirmEl = document.getElementById('support-confirm');
+      if (confirmEl) confirmEl.href = `${whatsappLink}?text=${encodeURIComponent('Hello 2T Reggae Man, I want to support your music. Please confirm these payment details.')}`;
     }
 
     // Set min dates on date inputs to today

@@ -11,6 +11,20 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* Phone-first interaction sizing and layout. */
+@media (max-width: 640px) {
+  #main-header nav button { min-height: 44px; }
+  #main-header .max-w-7xl { padding-left: 12px; padding-right: 12px; }
+  .pillar-view > section, .pillar-view > div > .max-w-7xl { padding-left: 16px; padding-right: 16px; }
+  .pillar-view h1 { font-size: clamp(2rem, 10vw, 3rem); line-height: 1.08; }
+  .pillar-view h2 { font-size: clamp(1.45rem, 7vw, 2.1rem); }
+  .pillar-view button, .pillar-view a.button { min-height: 44px; }
+  #youtube-theater iframe { min-height: 220px; }
+  #player-play-btn { width: 52px; height: 52px; }
+  #fashion-grid, #tourism-grid { grid-template-columns: 1fr; }
+  #cart-overlay > div { max-width: none; }
+}
+
 /* Scroll-aware smart top header (hides on scroll down, shows on scroll up) */
 #main-header {
   transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s ease;
@@ -77,6 +91,19 @@ body {
   animation: supportPulse 2.6s ease-in-out infinite;
 }
 
+/* A slow reggae-style glow for the hero signature, kept subtle for readability. */
+@keyframes peaceLoveGlow {
+  0%, 100% { opacity: .84; text-shadow: 0 0 0 rgba(223, 45, 45, 0); transform: translateX(0); }
+  45% { opacity: 1; text-shadow: 0 0 18px rgba(239, 84, 64, .6), 0 0 32px rgba(229, 183, 62, .22); transform: translateX(2px); }
+  60% { opacity: .94; transform: translateX(0); }
+}
+
+.peace-love-mark {
+  display: inline-block;
+  animation: peaceLoveGlow 3.8s ease-in-out infinite;
+  transform-origin: left center;
+}
+
 .btn-follow-motion {
   animation: followNudge 2.9s ease-in-out infinite;
   animation-delay: 0.6s;
@@ -84,6 +111,7 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .btn-support-motion,
+  .peace-love-mark,
   .btn-follow-motion,
   .eq-bar {
     animation: none !important;
@@ -161,7 +189,7 @@ textarea:focus-visible {
 
 /* Print EPK clean formatting */
 @media print {
-  header, footer, nav, #toast, #cart-overlay, #size-guide-modal, #tourism-modal, #checkout-modal, #mini-yt-widget {
+  header, footer, nav, #toast, #cart-overlay, #size-guide-modal, #tourism-modal, #checkout-modal {
     display: none !important;
   }
   body {

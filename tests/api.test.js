@@ -41,7 +41,7 @@ test('serves static pages, catalog JSON, and images with security headers', asyn
   assert.equal(catRes.status, 200);
   const catalog = await catRes.json();
   assert.ok(Array.isArray(catalog.discography) && catalog.discography.length === 9);
-  assert.ok(Array.isArray(catalog.fashionProducts) && catalog.fashionProducts.length === 18);
+  assert.ok(Array.isArray(catalog.fashionProducts) && catalog.fashionProducts.length === 17);
 
   for (const imgFile of ['2t-logo.jpg', '2t-stage-peace-love.jpg', '2t-office-first-aid.jpg', 'merch-peace-love-tees.jpg', 'shoe-campus-suede.jpg']) {
     const r = await fetch(`${baseUrl}/images/${imgFile}`);

@@ -1,5 +1,18 @@
 # 2T Reggae Man — Official East Africa Web Platform
 
+## Firebase production deployment
+
+The current site remains usable locally with the bundled catalog, while Firebase makes the artist-admin edits live. Before the first deployment:
+
+1. Create a Firebase project, enable **Authentication / Email-password**, **Firestore**, **Storage**, and **Functions** (Blaze plan is required for Functions v2 / Cloud Run).
+2. Copy `.firebaserc.example` to `.firebaserc` and replace its project id. Add the Firebase Web App settings in `public/js/firebase-config.js`.
+3. Create the artist's email/password account in Firebase Authentication. Set its `admin: true` custom claim using Firebase Admin SDK or the Firebase console tooling, then have the artist sign in at `/admin`.
+4. Run `npm install --prefix functions`, install the Firebase CLI, authenticate, then run `firebase deploy --only hosting,firestore:rules,storage,functions`.
+
+The admin panel publishes the `siteContent/public` Firestore document, uploads assets to Storage, and reads incoming requests. Its rules permit public reads only for the published site content; only an `admin` claim can modify content or media. `functions/index.js` is a Firebase Functions v2 (Cloud Run) deployment for controlled admin-role delegation and lead hooks.
+
+Important: add the genuine PayPal, MTN MoMo and Safaricom account details only after 2T confirms them. The site intentionally does not invent financial details.
+
 Production-ready web application for **2T Reggae Man (Felicien Ntakirutimana)** — uniting roots reggae music & live bookings, compassionate clinical home nursing, **2T Style & Footwear** e-commerce, East Africa cultural tourism, and Peace & Love community outreach across Kenya, Rwanda, Uganda, and Tanzania/Zanzibar.
 
 ## Quick Start (Windows)
