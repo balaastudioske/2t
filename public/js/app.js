@@ -1194,7 +1194,7 @@
       const paypalEl = document.getElementById('support-paypal');
       if (paypalEl && support.paypal) paypalEl.textContent = `PayPal: ${support.paypal}`;
       const confirmEl = document.getElementById('support-confirm');
-      if (confirmEl) confirmEl.href = `${whatsappLink}?text=${encodeURIComponent('Hello 2T Reggae Man, I want to support your music. Please confirm these payment details.')}`;
+      if (confirmEl) confirmEl.href = `${whatsappLink}?text=${encodeURIComponent('Hello 2T Reggae Man, I want to support your music. Please confirm the support details.')}`;
     }
 
     // Set min dates on date inputs to today
