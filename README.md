@@ -9,7 +9,9 @@ The current site remains usable locally with the bundled catalog, while Firebase
 3. Create the artist's email/password account in Firebase Authentication. Set its `admin: true` custom claim using Firebase Admin SDK or the Firebase console tooling, then have the artist sign in at `/admin`.
 4. Run `npm install --prefix functions`, install the Firebase CLI, authenticate, then run `firebase deploy --only hosting,firestore:rules,storage,functions`.
 
-The admin panel publishes the `siteContent/public` Firestore document, uploads assets to Storage, and reads incoming requests. Its rules permit public reads only for the published site content; only an `admin` claim can modify content or media. `functions/index.js` is a Firebase Functions v2 (Cloud Run) deployment for controlled admin-role delegation and lead hooks.
+The admin panel publishes the `siteContent/public` Firestore document, uploads assets to Storage, and reads incoming requests. Its rules permit public reads only for the published site content; only an `admin` claim can modify content or media. The Spark deployment intentionally excludes Cloud Functions; the two optional function definitions remain in `functions/` for a future Blaze upgrade.
+
+Purchases do not use a payment gateway. The cart creates an order summary and opens 2T Reggae Man’s WhatsApp so customers can confirm stock, delivery, price, and payment directly. This works on Firebase Spark.
 
 Important: add the genuine PayPal, MTN MoMo and Safaricom account details only after 2T confirms them. The site intentionally does not invent financial details.
 

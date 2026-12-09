@@ -1,6 +1,5 @@
 {
   "hosting": { "public": "public", "ignore": ["firebase.json", "**/.*", "**/node_modules/**"], "rewrites": [{ "source": "/admin", "destination": "/admin.html" }] },
-  "functions": [{ "source": "functions", "codebase": "default" }],
   "firestore": { "rules": "firestore.rules" },
   "storage": { "rules": "storage.rules" }
 }

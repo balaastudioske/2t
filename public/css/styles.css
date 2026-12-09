@@ -4,11 +4,73 @@
  * ========================================================================== */
 
 body {
-  font-family: 'Inter', sans-serif;
-  background-color: #FAF8F5;
-  color: #1C1917;
+  font-family: 'Manrope', sans-serif;
+  background:
+    radial-gradient(circle at 8% 12%, rgba(218, 155, 68, .11), transparent 28rem),
+    radial-gradient(circle at 92% 48%, rgba(20, 104, 85, .08), transparent 30rem),
+    #f8f2e9;
+  color: #17221d;
   overflow-x: hidden;
   -webkit-tap-highlight-color: transparent;
+}
+
+/* Editorial type and colour direction: warm paper, ink, jade and ember. */
+:root {
+  --paper: #f8f2e9;
+  --paper-deep: #eee3d4;
+  --ink: #17221d;
+  --jade: #146855;
+  --jade-deep: #092f2a;
+  --ember: #bb503d;
+  --saffron: #d99a3f;
+  --lavender: #756284;
+}
+
+h1, h2, h3, h4, .font-serif {
+  font-family: 'Bodoni Moda', Georgia, serif !important;
+  letter-spacing: -.025em;
+}
+
+h1, h2 { text-wrap: balance; }
+
+p, button, a, input, select, textarea { letter-spacing: .005em; }
+
+/* Give the dark areas a layered, hand-painted feel without adding imagery. */
+.bg-rasta-obsidian,
+.bg-forest-950 {
+  background-color: var(--jade-deep) !important;
+  background-image:
+    radial-gradient(circle at 16% 18%, rgba(217, 154, 63, .18), transparent 22rem),
+    radial-gradient(circle at 86% 76%, rgba(20, 104, 85, .32), transparent 25rem),
+    linear-gradient(135deg, rgba(255,255,255,.025) 25%, transparent 25%, transparent 50%, rgba(255,255,255,.018) 50%, rgba(255,255,255,.018) 75%, transparent 75%);
+  background-size: auto, auto, 28px 28px;
+}
+
+.bg-sand-50 { background-color: var(--paper) !important; }
+.bg-sand-100 { background-color: var(--paper-deep) !important; }
+.text-forest-950 { color: var(--ink) !important; }
+.text-gold-400, .text-gold-500 { color: var(--saffron) !important; }
+.bg-gold-500 { background-color: var(--saffron) !important; }
+.bg-terracotta-500, .bg-terracotta-600 { background-color: var(--ember) !important; }
+.text-terracotta-600 { color: var(--ember) !important; }
+
+/* A small accent rule makes editorial blocks feel intentionally composed. */
+.pillar-view h2::after {
+  content: '';
+  display: block;
+  width: 2.8rem;
+  height: 3px;
+  margin-top: .7rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--ember), var(--saffron), var(--jade));
+}
+
+button, a { transition: transform .22s ease, box-shadow .22s ease, filter .22s ease; }
+button:hover, a:hover { transform: translateY(-1px); }
+
+@media (max-width: 640px) {
+  h1, h2, h3 { letter-spacing: -.018em; }
+  .pillar-view h2::after { margin-top: .5rem; }
 }
 
 /* Phone-first interaction sizing and layout. */
