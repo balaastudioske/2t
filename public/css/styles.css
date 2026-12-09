@@ -35,8 +35,8 @@ h1, h2 { text-wrap: balance; }
 
 p, button, a, input, select, textarea { letter-spacing: .005em; }
 
-/* Keep the interface typographic and editorial: no decorative icon glyphs. */
-[class*="fa-"], .fa, .fas, .far, .fab { display: none !important; }
+/* Preserve useful navigation, contact, and control icons; pathway cards stay text-led. */
+.pathway-card [class*="fa-"], .card-icon { display: none !important; }
 
 /* Give the dark areas a layered, hand-painted feel without adding imagery. */
 .bg-rasta-obsidian,
@@ -44,9 +44,8 @@ p, button, a, input, select, textarea { letter-spacing: .005em; }
   background-color: var(--jade-deep) !important;
   background-image:
     radial-gradient(circle at 16% 18%, rgba(217, 154, 63, .18), transparent 22rem),
-    radial-gradient(circle at 86% 76%, rgba(20, 104, 85, .32), transparent 25rem),
-    linear-gradient(135deg, rgba(255,255,255,.025) 25%, transparent 25%, transparent 50%, rgba(255,255,255,.018) 50%, rgba(255,255,255,.018) 75%, transparent 75%);
-  background-size: auto, auto, 28px 28px;
+    radial-gradient(circle at 86% 76%, rgba(20, 104, 85, .32), transparent 25rem);
+  background-size: auto, auto;
 }
 
 .bg-sand-50 { background-color: var(--paper) !important; }

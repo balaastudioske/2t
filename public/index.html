@@ -137,8 +137,8 @@
           <button onclick="navigateTo('home')" data-nav="home" class="nav-link px-3 py-2 rounded-lg text-sm font-medium transition-colors" data-i18n="navHome">Home</button>
           <button onclick="navigateTo('bio')" data-nav="bio" class="nav-link px-3 py-2 rounded-lg text-sm font-medium transition-colors" data-i18n="navBio">Bio</button>
           <button onclick="navigateTo('music')" data-nav="music" class="nav-link px-3 py-2 rounded-lg text-sm font-medium transition-colors" data-i18n="navMusic">Music</button>
-          <button onclick="navigateTo('health')" data-nav="health" class="nav-link px-3 py-2 rounded-lg text-sm font-medium transition-colors" data-i18n="navHealth">Health</button>
-          <button onclick="navigateTo('fashion')" data-nav="fashion" class="nav-link px-3 py-2 rounded-lg text-sm font-medium transition-colors" data-i18n="navFashion">Fashion</button>
+          <button onclick="navigateTo('health')" data-nav="health" class="nav-link px-3 py-2 rounded-lg text-sm font-medium transition-colors" data-i18n="navHealth">Healthcare</button>
+          <button onclick="navigateTo('fashion')" data-nav="fashion" class="nav-link px-3 py-2 rounded-lg text-sm font-medium transition-colors" data-i18n="navFashion">Fashion Style</button>
           <button onclick="navigateTo('tourism')" data-nav="tourism" class="nav-link px-3 py-2 rounded-lg text-sm font-medium transition-colors" data-i18n="navTourism">Tourism</button>
           <button onclick="navigateTo('support')" data-nav="support" class="nav-link px-3 py-2 rounded-lg text-sm font-medium transition-colors" data-i18n="navSupport">Support</button>
         </nav>
@@ -188,8 +188,8 @@
         <button onclick="navigateTo('home'); toggleMobileMenu(false)" data-nav-mobile="home" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-left bg-white/5 hover:bg-white/15" data-i18n="navHome">Home</button>
         <button onclick="navigateTo('bio'); toggleMobileMenu(false)" data-nav-mobile="bio" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-left bg-white/5 hover:bg-white/15" data-i18n="navBio">Bio</button>
         <button onclick="navigateTo('music'); toggleMobileMenu(false)" data-nav-mobile="music" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-left bg-white/5 hover:bg-white/15" data-i18n="navMusic">Music</button>
-        <button onclick="navigateTo('health'); toggleMobileMenu(false)" data-nav-mobile="health" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-left bg-white/5 hover:bg-white/15" data-i18n="navHealth">Health</button>
-        <button onclick="navigateTo('fashion'); toggleMobileMenu(false)" data-nav-mobile="fashion" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-left bg-white/5 hover:bg-white/15" data-i18n="navFashion">Fashion</button>
+        <button onclick="navigateTo('health'); toggleMobileMenu(false)" data-nav-mobile="health" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-left bg-white/5 hover:bg-white/15" data-i18n="navHealth">Healthcare</button>
+        <button onclick="navigateTo('fashion'); toggleMobileMenu(false)" data-nav-mobile="fashion" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-left bg-white/5 hover:bg-white/15" data-i18n="navFashion">Fashion Style</button>
         <button onclick="navigateTo('tourism'); toggleMobileMenu(false)" data-nav-mobile="tourism" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-left bg-white/5 hover:bg-white/15" data-i18n="navTourism">Tourism</button>
         <button onclick="navigateTo('support'); toggleMobileMenu(false)" data-nav-mobile="support" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-left bg-white/5 hover:bg-white/15 col-span-2 sm:col-span-2" data-i18n="navSupport">Support</button>
       </div>
@@ -332,9 +332,9 @@
         </div>
 
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <button onclick="navigateTo('bio')" class="group text-left bg-white rounded-2xl p-6 border border-stone-200/80 shadow-sm hover:shadow-xl hover:border-gold-500/60 transition-all flex flex-col justify-between">
+          <button onclick="navigateTo('bio')" class="pathway-card group text-left bg-white rounded-2xl p-6 border border-stone-200/80 shadow-sm hover:shadow-xl hover:border-gold-500/60 transition-all flex flex-col justify-between">
             <div>
-              <div class="w-12 h-12 rounded-xl bg-forest-50 text-forest-700 flex items-center justify-center text-xl mb-5 group-hover:bg-forest-900 group-hover:text-gold-400 transition-colors">
+              <div class="card-icon w-12 h-12 rounded-xl bg-forest-50 text-forest-700 flex items-center justify-center text-xl mb-5 group-hover:bg-forest-900 group-hover:text-gold-400 transition-colors">
                 <i class="fa-solid fa-feather-pointed"></i>
               </div>
               <h3 class="font-serif text-xl font-bold text-forest-950">Bio &amp; Story</h3>
@@ -345,9 +345,9 @@
             </span>
           </button>
 
-          <button onclick="navigateTo('music')" class="group text-left bg-white rounded-2xl p-6 border border-stone-200/80 shadow-sm hover:shadow-xl hover:border-gold-500/60 transition-all flex flex-col justify-between">
+          <button onclick="navigateTo('music')" class="pathway-card group text-left bg-white rounded-2xl p-6 border border-stone-200/80 shadow-sm hover:shadow-xl hover:border-gold-500/60 transition-all flex flex-col justify-between">
             <div>
-              <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center text-xl mb-5 group-hover:bg-gold-500 group-hover:text-forest-950 transition-colors">
+              <div class="card-icon w-12 h-12 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center text-xl mb-5 group-hover:bg-gold-500 group-hover:text-forest-950 transition-colors">
                 <i class="fa-solid fa-compact-disc"></i>
               </div>
               <h3 class="font-serif text-xl font-bold text-forest-950">Music &amp; Live Bookings</h3>
@@ -358,12 +358,12 @@
             </span>
           </button>
 
-          <button onclick="navigateTo('health')" class="group text-left bg-white rounded-2xl p-6 border border-stone-200/80 shadow-sm hover:shadow-xl hover:border-medteal-600/60 transition-all flex flex-col justify-between">
+          <button onclick="navigateTo('health')" class="pathway-card group text-left bg-white rounded-2xl p-6 border border-stone-200/80 shadow-sm hover:shadow-xl hover:border-medteal-600/60 transition-all flex flex-col justify-between">
             <div>
-              <div class="w-12 h-12 rounded-xl bg-medteal-50 text-medteal-700 flex items-center justify-center text-xl mb-5 group-hover:bg-medteal-700 group-hover:text-white transition-colors">
+              <div class="card-icon w-12 h-12 rounded-xl bg-medteal-50 text-medteal-700 flex items-center justify-center text-xl mb-5 group-hover:bg-medteal-700 group-hover:text-white transition-colors">
                 <i class="fa-solid fa-heart-pulse"></i>
               </div>
-              <h3 class="font-serif text-xl font-bold text-medteal-900">Registered Nurse &amp; Home Care</h3>
+              <h3 class="font-serif text-xl font-bold text-medteal-900">Healthcare</h3>
               <p class="text-sm text-stone-600 mt-2 leading-relaxed">Compassionate wound care, vitals monitoring, injections, and companion nursing by a Registered Nurse.</p>
             </div>
             <span class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-medteal-700 group-hover:text-medteal-900">
@@ -371,9 +371,9 @@
             </span>
           </button>
 
-          <button onclick="navigateTo('fashion')" class="group text-left bg-white rounded-2xl p-6 border border-stone-200/80 shadow-sm hover:shadow-xl hover:border-stone-900/50 transition-all flex flex-col justify-between">
+          <button onclick="navigateTo('fashion')" class="pathway-card group text-left bg-white rounded-2xl p-6 border border-stone-200/80 shadow-sm hover:shadow-xl hover:border-stone-900/50 transition-all flex flex-col justify-between">
             <div>
-              <div class="w-12 h-12 rounded-xl bg-stone-100 text-stone-900 flex items-center justify-center text-xl mb-5 group-hover:bg-stone-900 group-hover:text-white transition-colors">
+              <div class="card-icon w-12 h-12 rounded-xl bg-stone-100 text-stone-900 flex items-center justify-center text-xl mb-5 group-hover:bg-stone-900 group-hover:text-white transition-colors">
                 <i class="fa-solid fa-shoe-prints"></i>
               </div>
               <h3 class="font-serif text-xl font-bold text-stone-900">2T Reggae Man Style &amp; Footwear</h3>
@@ -384,9 +384,9 @@
             </span>
           </button>
 
-          <button onclick="navigateTo('tourism')" class="group text-left bg-white rounded-2xl p-6 border border-stone-200/80 shadow-sm hover:shadow-xl hover:border-terracotta-500/60 transition-all flex flex-col justify-between">
+          <button onclick="navigateTo('tourism')" class="pathway-card group text-left bg-white rounded-2xl p-6 border border-stone-200/80 shadow-sm hover:shadow-xl hover:border-terracotta-500/60 transition-all flex flex-col justify-between">
             <div>
-              <div class="w-12 h-12 rounded-xl bg-orange-50 text-terracotta-600 flex items-center justify-center text-xl mb-5 group-hover:bg-terracotta-600 group-hover:text-white transition-colors">
+              <div class="card-icon w-12 h-12 rounded-xl bg-orange-50 text-terracotta-600 flex items-center justify-center text-xl mb-5 group-hover:bg-terracotta-600 group-hover:text-white transition-colors">
                 <i class="fa-solid fa-compass"></i>
               </div>
               <h3 class="font-serif text-xl font-bold text-forest-950">East Africa Tourism</h3>
@@ -397,9 +397,9 @@
             </span>
           </button>
 
-          <button onclick="navigateTo('support')" class="group text-left bg-white rounded-2xl p-6 border border-stone-200/80 shadow-sm hover:shadow-xl hover:border-amber-500/60 transition-all flex flex-col justify-between">
+          <button onclick="navigateTo('support')" class="pathway-card group text-left bg-white rounded-2xl p-6 border border-stone-200/80 shadow-sm hover:shadow-xl hover:border-amber-500/60 transition-all flex flex-col justify-between">
             <div>
-              <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center text-xl mb-5 group-hover:bg-amber-600 group-hover:text-white transition-colors">
+              <div class="card-icon w-12 h-12 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center text-xl mb-5 group-hover:bg-amber-600 group-hover:text-white transition-colors">
                 <i class="fa-solid fa-hands-holding-heart"></i>
               </div>
               <h3 class="font-serif text-xl font-bold text-forest-950">Support di Artist &amp; Outreach</h3>
@@ -838,9 +838,9 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8 items-center">
           <div class="lg:col-span-7">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-medteal-800 border border-medteal-600/50 text-medteal-100 text-xs font-semibold uppercase tracking-wider mb-4">
-              <i class="fa-solid fa-stethoscope"></i> Registered Nurse &amp; Home Care
+              <i class="fa-solid fa-stethoscope"></i> Healthcare
             </div>
-            <h1 class="font-serif text-3xl sm:text-5xl font-bold">Compassionate Registered Nurse &amp; Home Care</h1>
+            <h1 class="font-serif text-3xl sm:text-5xl font-bold">Compassionate Healthcare</h1>
             <p class="text-medteal-100 mt-3 max-w-2xl text-sm sm:text-base">Professional, dignified, patient-centered nursing care delivered in the comfort of your home or hotel by <strong>2T Reggae Man</strong>, an experienced <strong>Registered Nurse</strong> promoting human health physically and psychologically.</p>
           </div>
           <div class="lg:col-span-5">

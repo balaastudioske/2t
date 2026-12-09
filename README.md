@@ -4,9 +4,9 @@
 
 The current site remains usable locally with the bundled catalog, while Firebase makes the artist-admin edits live. Before the first deployment:
 
-1. Create a Firebase project, enable **Authentication / Email-password**, **Firestore**, **Storage**, and **Functions** (Blaze plan is required for Functions v2 / Cloud Run).
+1. Create a Firebase project, enable **Authentication / Google**, **Firestore**, **Storage**, and **Functions** (Blaze plan is required for Functions v2 / Cloud Run). In Google sign-in settings, add the deployed domain to **Authorized domains**.
 2. Copy `.firebaserc.example` to `.firebaserc` and replace its project id. Add the Firebase Web App settings in `public/js/firebase-config.js`.
-3. Create the artist's email/password account in Firebase Authentication. Set its `admin: true` custom claim using Firebase Admin SDK or the Firebase console tooling, then have the artist sign in at `/admin`.
+3. Have the artist sign in once with their Google account at `/admin`, then set that account's `admin: true` custom claim using Firebase Admin SDK or the Firebase console tooling. Only Google accounts with that claim can open the dashboard.
 4. Run `npm install --prefix functions`, install the Firebase CLI, authenticate, then run `firebase deploy --only hosting,firestore:rules,storage,functions`.
 
 The admin panel publishes the `siteContent/public` Firestore document, uploads assets to Storage, and reads incoming requests. Its rules permit public reads only for the published site content; only an `admin` claim can modify content or media. The Spark deployment intentionally excludes Cloud Functions; the two optional function definitions remain in `functions/` for a future Blaze upgrade.

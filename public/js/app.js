@@ -52,8 +52,8 @@
   const translations = {
     EN: {
       taglineShort: 'Music · Care · Travel · Style',
-      navHome: 'Home', navBio: 'Bio', navMusic: 'Music', navHealth: 'Health',
-      navFashion: 'Fashion', navTourism: 'Tourism', navSupport: 'Support',
+      navHome: 'Home', navBio: 'Bio', navMusic: 'Music', navHealth: 'Healthcare',
+      navFashion: 'Fashion Style', navTourism: 'Tourism', navSupport: 'Support',
       heroBadge: 'East Africa — Rwanda • Kenya • Uganda • Tanzania/Zanzibar • Burundi • Congo (DRC)',
       heroHeadline: 'Music. Care. Journeys. Style.',
       heroSub: 'Roots Reggae Artist. Registered Nurse. Cultural Host. Entrepreneur. Bridging conscious reggae music, compassionate nursing care, authentic East African tourism, and 2T Reggae Man fashion across Rwanda, Kenya, Uganda, Tanzania/Zanzibar, Burundi, and Congo (DRC).',
