@@ -35,6 +35,9 @@ h1, h2 { text-wrap: balance; }
 
 p, button, a, input, select, textarea { letter-spacing: .005em; }
 
+/* Keep the interface typographic and editorial: no decorative icon glyphs. */
+[class*="fa-"], .fa, .fas, .far, .fab { display: none !important; }
+
 /* Give the dark areas a layered, hand-painted feel without adding imagery. */
 .bg-rasta-obsidian,
 .bg-forest-950 {
